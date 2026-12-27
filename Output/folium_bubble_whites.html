@@ -1,2990 +1,2076 @@
 <!DOCTYPE html>
-<head>    
+<html>
+<head>
+    
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <script>L_PREFER_CANVAS=false; L_NO_TOUCH=false; L_DISABLE_3D=false;</script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.4.0/dist/leaflet.js"></script>
-    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.4.0/dist/leaflet.css"/>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
-    <link rel="stylesheet" href="https://rawcdn.githack.com/python-visualization/folium/master/folium/templates/leaflet.awesome.rotate.css"/>
-    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
-    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
     
-    <meta name="viewport" content="width=device-width,
-        initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <style>#map_144a13fd0f034d53ae526b4d8c547709 {
-        position: relative;
-        width: 100.0%;
-        height: 100.0%;
-        left: 0.0%;
-        top: 0.0%;
-        }
-    </style>
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c25d2e1bf2f8ef2aa74fd39e86dda683 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
 </head>
-<body>    
+<body>
     
-    <div class="folium-map" id="map_144a13fd0f034d53ae526b4d8c547709" ></div>
+    
+            <div class="folium-map" id="map_c25d2e1bf2f8ef2aa74fd39e86dda683" ></div>
+        
 </body>
-<script>    
+<script>
     
     
-        var bounds = null;
-    
+            var map_c25d2e1bf2f8ef2aa74fd39e86dda683 = L.map(
+                "map_c25d2e1bf2f8ef2aa74fd39e86dda683",
+                {
+                    center: [41.8781, -87.6298],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
 
-    var map_144a13fd0f034d53ae526b4d8c547709 = L.map(
-        'map_144a13fd0f034d53ae526b4d8c547709', {
-        center: [41.8781, -87.6298],
-        zoom: 11,
-        maxBounds: bounds,
-        layers: [],
-        worldCopyJump: false,
-        crs: L.CRS.EPSG3857,
-        zoomControl: true,
-        });
+                }
+            );
 
+            
 
-    
-    var tile_layer_7805a34feb764eb9870d0aff73abadb9 = L.tileLayer(
-        'https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/{z}/{x}/{y}.png',
-        {
-        "attribution": null,
-        "detectRetina": false,
-        "maxNativeZoom": 18,
-        "maxZoom": 18,
-        "minZoom": 0,
-        "noWrap": false,
-        "opacity": 1,
-        "subdomains": "abc",
-        "tms": false
-}).addTo(map_144a13fd0f034d53ae526b4d8c547709);
+        
     
-
-            var circle_25e9d77af5d24528a4f89394b108a75b = L.circle(
-                [41.835118342623176, -87.61867772050564],
+            var tile_layer_9f82cce7c3442c186a9902e9afb0144a = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
                 {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
   "opacity": 1,
-  "radius": 110,
-  "stroke": true,
-  "weight": 1
 }
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
+
+            );
+        
     
-            var popup_cbc6caf668194d4b908fd954b8ef9e4b = L.popup({maxWidth: '100%'
-            
-            });
+            tile_layer_9f82cce7c3442c186a9902e9afb0144a.addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+            var circle_a1ecbdc5dd086e75a16b9ed8e868fab1 = L.circle(
+                [41.835117985444654, -87.61867776727466],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 110.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_4a447d54ec33fb148b69330c4c67d4d1 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_d799b734ef284ebaa3c51f3042a3603a = $(`<div id="html_d799b734ef284ebaa3c51f3042a3603a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 11%</div>`)[0];
-                popup_cbc6caf668194d4b908fd954b8ef9e4b.setContent(html_d799b734ef284ebaa3c51f3042a3603a);
+                var html_13825245c14dc6e5d33e44af2d5867bd = $(`<div id="html_13825245c14dc6e5d33e44af2d5867bd" style="width: 100.0%; height: 100.0%;">Douglas<br>White residents: 11%</div>`)[0];
+                popup_4a447d54ec33fb148b69330c4c67d4d1.setContent(html_13825245c14dc6e5d33e44af2d5867bd);
             
+        
 
-            circle_25e9d77af5d24528a4f89394b108a75b.bindPopup(popup_cbc6caf668194d4b908fd954b8ef9e4b)
-            ;
+        circle_a1ecbdc5dd086e75a16b9ed8e868fab1.bindPopup(popup_4a447d54ec33fb148b69330c4c67d4d1)
+        ;
 
-            
         
     
-
-            var circle_6eb7415a96c6435890b67e01a3fa9624 = L.circle(
-                [41.823750345730396, -87.60321641296161],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 30,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_61f5d52c590e459eac0d18738b0dafa8 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_2d5868d8092d24542ab5915f99db015e = L.circle(
+                [41.82375017033515, -87.60321610858944],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 30.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_2ff851784ee6a3df3094efd09128bc38 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_c5d814d84b3e4dcda782ba4b11f68400 = $(`<div id="html_c5d814d84b3e4dcda782ba4b11f68400" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 3%</div>`)[0];
-                popup_61f5d52c590e459eac0d18738b0dafa8.setContent(html_c5d814d84b3e4dcda782ba4b11f68400);
+                var html_47437bb1b9fdf8e17a80bf0a20690a4e = $(`<div id="html_47437bb1b9fdf8e17a80bf0a20690a4e" style="width: 100.0%; height: 100.0%;">Oakland<br>White residents: 3%</div>`)[0];
+                popup_2ff851784ee6a3df3094efd09128bc38.setContent(html_47437bb1b9fdf8e17a80bf0a20690a4e);
             
+        
 
-            circle_6eb7415a96c6435890b67e01a3fa9624.bindPopup(popup_61f5d52c590e459eac0d18738b0dafa8)
-            ;
+        circle_2d5868d8092d24542ab5915f99db015e.bindPopup(popup_2ff851784ee6a3df3094efd09128bc38)
+        ;
 
-            
         
     
-
-            var circle_39d0e4b4f82c435ab9370a1b0bac820d = L.circle(
-                [41.8090854843581, -87.63242456957649],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 40,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_3b2af7195e19405fb85588665dfc9349 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_a92bad10a805cbacd6fc67e2bd192630 = L.circle(
+                [41.8090844294729, -87.63242452446197],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 40.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_8c056f4ee7bf716f3149081f38bd3792 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_7bbf4a40e6dc46bfaa001716f25fe36e = $(`<div id="html_7bbf4a40e6dc46bfaa001716f25fe36e" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 4%</div>`)[0];
-                popup_3b2af7195e19405fb85588665dfc9349.setContent(html_7bbf4a40e6dc46bfaa001716f25fe36e);
+                var html_442d6d0ca019d9d55b3e54e1cc06dba8 = $(`<div id="html_442d6d0ca019d9d55b3e54e1cc06dba8" style="width: 100.0%; height: 100.0%;">Fuller Park<br>White residents: 4%</div>`)[0];
+                popup_8c056f4ee7bf716f3149081f38bd3792.setContent(html_442d6d0ca019d9d55b3e54e1cc06dba8);
             
+        
 
-            circle_39d0e4b4f82c435ab9370a1b0bac820d.bindPopup(popup_3b2af7195e19405fb85588665dfc9349)
-            ;
+        circle_a92bad10a805cbacd6fc67e2bd192630.bindPopup(popup_8c056f4ee7bf716f3149081f38bd3792)
+        ;
 
-            
         
     
-
-            var circle_c6953efd81ff4f36b450371e2e25b7af = L.circle(
-                [41.81294935894828, -87.6178596907689],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 40,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_6b2318fb27c7474390a495a2d6ea94c1 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_f1908a033cbfe33ffe20eda9b89ca2aa = L.circle(
+                [41.81294893839933, -87.61785967581017],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 40.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_b3d7cc1e23651793dbb0ed5ee61eebb5 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_09e9a26814ac45439038cf00a468018d = $(`<div id="html_09e9a26814ac45439038cf00a468018d" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 4%</div>`)[0];
-                popup_6b2318fb27c7474390a495a2d6ea94c1.setContent(html_09e9a26814ac45439038cf00a468018d);
+                var html_eeb7f3f46af75dd6c61d2d4ab2da5de8 = $(`<div id="html_eeb7f3f46af75dd6c61d2d4ab2da5de8" style="width: 100.0%; height: 100.0%;">Grand Boulevard<br>White residents: 4%</div>`)[0];
+                popup_b3d7cc1e23651793dbb0ed5ee61eebb5.setContent(html_eeb7f3f46af75dd6c61d2d4ab2da5de8);
             
+        
 
-            circle_c6953efd81ff4f36b450371e2e25b7af.bindPopup(popup_6b2318fb27c7474390a495a2d6ea94c1)
-            ;
+        circle_f1908a033cbfe33ffe20eda9b89ca2aa.bindPopup(popup_b3d7cc1e23651793dbb0ed5ee61eebb5)
+        ;
 
-            
         
     
-
-            var circle_76dd07fecb1a44e5abe67547b43d097e = L.circle(
-                [41.808916370166855, -87.59618357877342],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 190,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_c06a1e878f3a4c9b825ba7f23dd11208 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_843aa430f7702aa792f5a80f042eab39 = L.circle(
+                [41.80891628183887, -87.59618334418968],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 190.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_a481d343e1389e04013253d92e9a44dc = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_7a73aca7df124dbc9ee2c49a64c71fdd = $(`<div id="html_7a73aca7df124dbc9ee2c49a64c71fdd" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 19%</div>`)[0];
-                popup_c06a1e878f3a4c9b825ba7f23dd11208.setContent(html_7a73aca7df124dbc9ee2c49a64c71fdd);
+                var html_653040adae992560f9ebc8e8ce961e4c = $(`<div id="html_653040adae992560f9ebc8e8ce961e4c" style="width: 100.0%; height: 100.0%;">Kenwood<br>White residents: 19%</div>`)[0];
+                popup_a481d343e1389e04013253d92e9a44dc.setContent(html_653040adae992560f9ebc8e8ce961e4c);
             
+        
 
-            circle_76dd07fecb1a44e5abe67547b43d097e.bindPopup(popup_c06a1e878f3a4c9b825ba7f23dd11208)
-            ;
+        circle_843aa430f7702aa792f5a80f042eab39.bindPopup(popup_a481d343e1389e04013253d92e9a44dc)
+        ;
 
-            
         
     
-
-            var circle_0224476ed6dc495fb6afd69c51f20f4a = L.circle(
-                [41.97517153048752, -87.68751544295701],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 650,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_dea1ee1e4a834c05ac928a937ca429ea = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_6cde3df1fb182bc3ec97bbb7a07efd99 = L.circle(
+                [41.97517094250639, -87.68751551521876],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 650.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_55b128d0d524b3f7d1f865b86b43fdf2 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_b614d0cb7e864322b24f707a55208052 = $(`<div id="html_b614d0cb7e864322b24f707a55208052" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 65%</div>`)[0];
-                popup_dea1ee1e4a834c05ac928a937ca429ea.setContent(html_b614d0cb7e864322b24f707a55208052);
+                var html_b9ea458be3e040530601298e3577adae = $(`<div id="html_b9ea458be3e040530601298e3577adae" style="width: 100.0%; height: 100.0%;">Lincoln Square<br>White residents: 65%</div>`)[0];
+                popup_55b128d0d524b3f7d1f865b86b43fdf2.setContent(html_b9ea458be3e040530601298e3577adae);
             
+        
 
-            circle_0224476ed6dc495fb6afd69c51f20f4a.bindPopup(popup_dea1ee1e4a834c05ac928a937ca429ea)
-            ;
+        circle_6cde3df1fb182bc3ec97bbb7a07efd99.bindPopup(popup_55b128d0d524b3f7d1f865b86b43fdf2)
+        ;
 
-            
         
     
-
-            var circle_f5a0e1331b534fc6896aa6dc66b8d78e = L.circle(
-                [41.79235756859052, -87.61793123308573],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_c46b02fe61f1435cb2f64e47acb05604 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_a9e74c3f1db3876dac19585e3fb94d27 = L.circle(
+                [41.792357222540815, -87.61793138026903],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_79d1a1b547d9eb8ece9804a0d895d6a1 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_9759a30ee2d946c3895eb9fed84a545a = $(`<div id="html_9759a30ee2d946c3895eb9fed84a545a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_c46b02fe61f1435cb2f64e47acb05604.setContent(html_9759a30ee2d946c3895eb9fed84a545a);
+                var html_da73739372a51dd03b9fc76e95d97f8b = $(`<div id="html_da73739372a51dd03b9fc76e95d97f8b" style="width: 100.0%; height: 100.0%;">Washington Park<br>White residents: 1%</div>`)[0];
+                popup_79d1a1b547d9eb8ece9804a0d895d6a1.setContent(html_da73739372a51dd03b9fc76e95d97f8b);
             
+        
 
-            circle_f5a0e1331b534fc6896aa6dc66b8d78e.bindPopup(popup_c46b02fe61f1435cb2f64e47acb05604)
-            ;
+        circle_a9e74c3f1db3876dac19585e3fb94d27.bindPopup(popup_79d1a1b547d9eb8ece9804a0d895d6a1)
+        ;
 
-            
         
     
-
-            var circle_328538be8488488dae3a5d67a7964b5c = L.circle(
-                [41.794090306939644, -87.59231092230799],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 480,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_efe0ac0829e74b4a9d33c5e1097d49b0 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_ec166404c6dafd1f48e9dae6e7d22203 = L.circle(
+                [41.79409025221086, -87.59231085502451],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 480.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_38e40ee957ffa5a2fcd189fd7ce6b022 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_43363fdfc9b0440c84f5c03146c1fc63 = $(`<div id="html_43363fdfc9b0440c84f5c03146c1fc63" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 48%</div>`)[0];
-                popup_efe0ac0829e74b4a9d33c5e1097d49b0.setContent(html_43363fdfc9b0440c84f5c03146c1fc63);
+                var html_e5141104a5fa1cdca8d1d93722f48341 = $(`<div id="html_e5141104a5fa1cdca8d1d93722f48341" style="width: 100.0%; height: 100.0%;">Hyde Park<br>White residents: 48%</div>`)[0];
+                popup_38e40ee957ffa5a2fcd189fd7ce6b022.setContent(html_e5141104a5fa1cdca8d1d93722f48341);
             
+        
 
-            circle_328538be8488488dae3a5d67a7964b5c.bindPopup(popup_efe0ac0829e74b4a9d33c5e1097d49b0)
-            ;
+        circle_ec166404c6dafd1f48e9dae6e7d22203.bindPopup(popup_38e40ee957ffa5a2fcd189fd7ce6b022)
+        ;
 
-            
         
     
-
-            var circle_b8f7b0b41d114404ac419c5d98de7ad8 = L.circle(
-                [41.77887641064269, -87.59492536136263],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 80,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_ddf3dc1c79cc45408e655f722e3e24bd = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_181288be56a7b61dc6f9489ceaeff381 = L.circle(
+                [41.77887685949813, -87.59492543906121],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 80.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_8a2d1fc1f64444ec993a925b41f13b8b = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_038736aac5a7442a9614fc4a9fa10ade = $(`<div id="html_038736aac5a7442a9614fc4a9fa10ade" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 8%</div>`)[0];
-                popup_ddf3dc1c79cc45408e655f722e3e24bd.setContent(html_038736aac5a7442a9614fc4a9fa10ade);
+                var html_93f1093d76737c432906af1381992c0c = $(`<div id="html_93f1093d76737c432906af1381992c0c" style="width: 100.0%; height: 100.0%;">Woodlawn<br>White residents: 8%</div>`)[0];
+                popup_8a2d1fc1f64444ec993a925b41f13b8b.setContent(html_93f1093d76737c432906af1381992c0c);
             
+        
 
-            circle_b8f7b0b41d114404ac419c5d98de7ad8.bindPopup(popup_ddf3dc1c79cc45408e655f722e3e24bd)
-            ;
+        circle_181288be56a7b61dc6f9489ceaeff381.bindPopup(popup_8a2d1fc1f64444ec993a925b41f13b8b)
+        ;
 
-            
         
     
-
-            var circle_9d1c58c1b76a43d58ee212d95b0c742a = L.circle(
-                [42.009623377988696, -87.6701672940393],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 440,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_593737fdd4bb4931b292975bb6748ac1 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_de949213c0807a31102555b3607de833 = L.circle(
+                [42.00962287979621, -87.6701668568974],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 440.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_632bfda545514ed083fabfcdff931e3b = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_14f32b9a6f93445cb2265ce57efa3eb2 = $(`<div id="html_14f32b9a6f93445cb2265ce57efa3eb2" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 44%</div>`)[0];
-                popup_593737fdd4bb4931b292975bb6748ac1.setContent(html_14f32b9a6f93445cb2265ce57efa3eb2);
+                var html_88def1a5ebfb0035fdcc1efec4982b7e = $(`<div id="html_88def1a5ebfb0035fdcc1efec4982b7e" style="width: 100.0%; height: 100.0%;">Rogers Park<br>White residents: 44%</div>`)[0];
+                popup_632bfda545514ed083fabfcdff931e3b.setContent(html_88def1a5ebfb0035fdcc1efec4982b7e);
             
+        
 
-            circle_9d1c58c1b76a43d58ee212d95b0c742a.bindPopup(popup_593737fdd4bb4931b292975bb6748ac1)
-            ;
+        circle_de949213c0807a31102555b3607de833.bindPopup(popup_632bfda545514ed083fabfcdff931e3b)
+        ;
 
-            
         
     
-
-            var circle_06f304c4562548d98b986ee1e11a9fd4 = L.circle(
-                [41.97882998234234, -87.77116691801386],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 620,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_9d1e91f9847e4cd4aff1c9914b522f4b = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_c7864fa84ec3a4b6e6887ea41d243e5c = L.circle(
+                [41.97882952535112, -87.77116670303545],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 620.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_0fa1ec08fd5f5c1c4586cc9eef2770cb = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_11ae504fb63243e7aa186d0fc3a376fc = $(`<div id="html_11ae504fb63243e7aa186d0fc3a376fc" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 62%</div>`)[0];
-                popup_9d1e91f9847e4cd4aff1c9914b522f4b.setContent(html_11ae504fb63243e7aa186d0fc3a376fc);
+                var html_18fd07f754121a8a73ef2a4202dc14d1 = $(`<div id="html_18fd07f754121a8a73ef2a4202dc14d1" style="width: 100.0%; height: 100.0%;">Jefferson Park<br>White residents: 62%</div>`)[0];
+                popup_0fa1ec08fd5f5c1c4586cc9eef2770cb.setContent(html_18fd07f754121a8a73ef2a4202dc14d1);
             
+        
 
-            circle_06f304c4562548d98b986ee1e11a9fd4.bindPopup(popup_9d1e91f9847e4cd4aff1c9914b522f4b)
-            ;
+        circle_c7864fa84ec3a4b6e6887ea41d243e5c.bindPopup(popup_0fa1ec08fd5f5c1c4586cc9eef2770cb)
+        ;
 
-            
         
     
-
-            var circle_e2dd8d0e8c8c4541aa3a40e23ea2c37e = L.circle(
-                [41.993930654079236, -87.75835628921867],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 700,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_b3df3bea3694450aba0c183f85757d07 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_5f1dc00ce67b746a8b39bda896426502 = L.circle(
+                [41.99393012771034, -87.75835358755786],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 700.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_c1d2e703f0a4d022f91bdcfea625d6e8 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_227aa758c45b43f999459709c8d9eefc = $(`<div id="html_227aa758c45b43f999459709c8d9eefc" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 70%</div>`)[0];
-                popup_b3df3bea3694450aba0c183f85757d07.setContent(html_227aa758c45b43f999459709c8d9eefc);
+                var html_6d41a6752a20fc5641ba1bff35527843 = $(`<div id="html_6d41a6752a20fc5641ba1bff35527843" style="width: 100.0%; height: 100.0%;">Forest Glen<br>White residents: 70%</div>`)[0];
+                popup_c1d2e703f0a4d022f91bdcfea625d6e8.setContent(html_6d41a6752a20fc5641ba1bff35527843);
             
+        
 
-            circle_e2dd8d0e8c8c4541aa3a40e23ea2c37e.bindPopup(popup_b3df3bea3694450aba0c183f85757d07)
-            ;
+        circle_5f1dc00ce67b746a8b39bda896426502.bindPopup(popup_c1d2e703f0a4d022f91bdcfea625d6e8)
+        ;
 
-            
         
     
-
-            var circle_11c831daca6f4ea2a4aa6bf907141762 = L.circle(
-                [41.983636455292796, -87.72358281827584],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 480,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_8e6e0ab6f9394706a7445c58cab8efca = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_ca32493cd1c5bc4c6357279d126c4012 = L.circle(
+                [41.98363630637689, -87.72358318533423],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 480.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_9264cd4b048de8be968596461336917b = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_c0a02ef0d4de4dfda8749277b45c47c0 = $(`<div id="html_c0a02ef0d4de4dfda8749277b45c47c0" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 48%</div>`)[0];
-                popup_8e6e0ab6f9394706a7445c58cab8efca.setContent(html_c0a02ef0d4de4dfda8749277b45c47c0);
+                var html_cdfb811cca71270d79da285e4066016e = $(`<div id="html_cdfb811cca71270d79da285e4066016e" style="width: 100.0%; height: 100.0%;">North Park<br>White residents: 48%</div>`)[0];
+                popup_9264cd4b048de8be968596461336917b.setContent(html_cdfb811cca71270d79da285e4066016e);
             
+        
 
-            circle_11c831daca6f4ea2a4aa6bf907141762.bindPopup(popup_8e6e0ab6f9394706a7445c58cab8efca)
-            ;
+        circle_ca32493cd1c5bc4c6357279d126c4012.bindPopup(popup_9264cd4b048de8be968596461336917b)
+        ;
 
-            
         
     
-
-            var circle_7b820e3f69fe45328da76b2ae792e406 = L.circle(
-                [41.96806846568348, -87.72155978386796],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 320,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_668758ea445c491ab6f8bb4e677eb994 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_9ce1a1ba849336f7e558bb503d5e3a34 = L.circle(
+                [41.96806899915164, -87.72155906274963],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 320.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_f4420970059ed7e229f48979193f92f9 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_5a03df180cc544d4a0d6359ca1685065 = $(`<div id="html_5a03df180cc544d4a0d6359ca1685065" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 32%</div>`)[0];
-                popup_668758ea445c491ab6f8bb4e677eb994.setContent(html_5a03df180cc544d4a0d6359ca1685065);
+                var html_453fff59f35ac398a056e3e4d07ed484 = $(`<div id="html_453fff59f35ac398a056e3e4d07ed484" style="width: 100.0%; height: 100.0%;">Albany Park<br>White residents: 32%</div>`)[0];
+                popup_f4420970059ed7e229f48979193f92f9.setContent(html_453fff59f35ac398a056e3e4d07ed484);
             
+        
 
-            circle_7b820e3f69fe45328da76b2ae792e406.bindPopup(popup_668758ea445c491ab6f8bb4e677eb994)
-            ;
+        circle_9ce1a1ba849336f7e558bb503d5e3a34.bindPopup(popup_f4420970059ed7e229f48979193f92f9)
+        ;
 
-            
         
     
-
-            var circle_34551b0a513049038782c3de85072a95 = L.circle(
-                [41.954028162150045, -87.76339991111827],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 470,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_0277de74f519462b9e422affabc8cb42 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_448320a49ff5a2b526188be1648c90e9 = L.circle(
+                [41.95402764782856, -87.76339903162524],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 470.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_bd8bc9f9aefff72642033158f114b4df = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_42b5e010d2be451fa098154765d5a1ed = $(`<div id="html_42b5e010d2be451fa098154765d5a1ed" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 47%</div>`)[0];
-                popup_0277de74f519462b9e422affabc8cb42.setContent(html_42b5e010d2be451fa098154765d5a1ed);
+                var html_43616218f4811c67a3572f2b86d163d3 = $(`<div id="html_43616218f4811c67a3572f2b86d163d3" style="width: 100.0%; height: 100.0%;">Portage Park<br>White residents: 47%</div>`)[0];
+                popup_bd8bc9f9aefff72642033158f114b4df.setContent(html_43616218f4811c67a3572f2b86d163d3);
             
+        
 
-            circle_34551b0a513049038782c3de85072a95.bindPopup(popup_0277de74f519462b9e422affabc8cb42)
-            ;
+        circle_448320a49ff5a2b526188be1648c90e9.bindPopup(popup_bd8bc9f9aefff72642033158f114b4df)
+        ;
 
-            
         
     
-
-            var circle_d73138c444b34a0da0faae572a86a957 = L.circle(
-                [41.95358181896004, -87.72345248206662],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 430,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_ecfed4e92ef14a17b9470b6404bdb5da = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_ca7bc6406e1ce8e06f8eb5ec947a6480 = L.circle(
+                [41.953582124427406, -87.72345239047111],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 430.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_5ec226cae5357bf1a6270aa5fc833c37 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_5ce6758beb364321ba233807351748e7 = $(`<div id="html_5ce6758beb364321ba233807351748e7" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 43%</div>`)[0];
-                popup_ecfed4e92ef14a17b9470b6404bdb5da.setContent(html_5ce6758beb364321ba233807351748e7);
+                var html_8445f36f99cebc3cff38872f4df15d32 = $(`<div id="html_8445f36f99cebc3cff38872f4df15d32" style="width: 100.0%; height: 100.0%;">Irving Park<br>White residents: 43%</div>`)[0];
+                popup_5ec226cae5357bf1a6270aa5fc833c37.setContent(html_8445f36f99cebc3cff38872f4df15d32);
             
+        
 
-            circle_d73138c444b34a0da0faae572a86a957.bindPopup(popup_ecfed4e92ef14a17b9470b6404bdb5da)
-            ;
+        circle_ca7bc6406e1ce8e06f8eb5ec947a6480.bindPopup(popup_5ec226cae5357bf1a6270aa5fc833c37)
+        ;
 
-            
         
     
-
-            var circle_fddcb5ebef154d7d9662a2839268042d = L.circle(
-                [41.946510663174045, -87.80601984481358],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 620,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_8d74a4890e0044768d53eabb195ab375 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_54b75092da838d949c3b70800bb4873b = L.circle(
+                [41.946511419357655, -87.80602000250455],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 620.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_6a0404cbd0129cb01ea44df6aafaeb85 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_6f498c82c14c430193aeeb05299de465 = $(`<div id="html_6f498c82c14c430193aeeb05299de465" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 62%</div>`)[0];
-                popup_8d74a4890e0044768d53eabb195ab375.setContent(html_6f498c82c14c430193aeeb05299de465);
+                var html_90aee9d29526eea9c853ae1be4cddb57 = $(`<div id="html_90aee9d29526eea9c853ae1be4cddb57" style="width: 100.0%; height: 100.0%;">Dunning<br>White residents: 62%</div>`)[0];
+                popup_6a0404cbd0129cb01ea44df6aafaeb85.setContent(html_90aee9d29526eea9c853ae1be4cddb57);
             
+        
 
-            circle_fddcb5ebef154d7d9662a2839268042d.bindPopup(popup_8d74a4890e0044768d53eabb195ab375)
-            ;
+        circle_54b75092da838d949c3b70800bb4873b.bindPopup(popup_6a0404cbd0129cb01ea44df6aafaeb85)
+        ;
 
-            
         
     
-
-            var circle_91fbe72cdf86431182c46595815fcc3c = L.circle(
-                [41.92929769096116, -87.79803232487089],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 310,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_973a05d4a6ae44ec85a89b7bee12fc56 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_6724d1bbb5e6a08534b550b3d871973e = L.circle(
+                [41.929297367436966, -87.79803218145149],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 310.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_c5c41089929ee1ee6e5cb199cfbd2b5f = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_f6909e6c534048e488c285e3124d46a6 = $(`<div id="html_f6909e6c534048e488c285e3124d46a6" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 31%</div>`)[0];
-                popup_973a05d4a6ae44ec85a89b7bee12fc56.setContent(html_f6909e6c534048e488c285e3124d46a6);
+                var html_83a25dfa5e59a960767ca1b6309066f6 = $(`<div id="html_83a25dfa5e59a960767ca1b6309066f6" style="width: 100.0%; height: 100.0%;">Montclare<br>White residents: 31%</div>`)[0];
+                popup_c5c41089929ee1ee6e5cb199cfbd2b5f.setContent(html_83a25dfa5e59a960767ca1b6309066f6);
             
+        
 
-            circle_91fbe72cdf86431182c46595815fcc3c.bindPopup(popup_973a05d4a6ae44ec85a89b7bee12fc56)
-            ;
+        circle_6724d1bbb5e6a08534b550b3d871973e.bindPopup(popup_c5c41089929ee1ee6e5cb199cfbd2b5f)
+        ;
 
-            
         
     
-
-            var circle_f18b6a7b5a8e42bd9508bea562e55345 = L.circle(
-                [41.927260741518765, -87.76550183689807],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 130,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_a9558e1b66184c009e51f173bf526669 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_c4ef9e197fc979bee78e8f69a230fd10 = L.circle(
+                [41.92726095463939, -87.76550160865006],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 130.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_237f36e60fae12a3027675154063ca53 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_f6d804cfe37f4054b3088ed5b42ea5e8 = $(`<div id="html_f6d804cfe37f4054b3088ed5b42ea5e8" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 13%</div>`)[0];
-                popup_a9558e1b66184c009e51f173bf526669.setContent(html_f6d804cfe37f4054b3088ed5b42ea5e8);
+                var html_41b1fc33669e41ff376623c9c6b7b02f = $(`<div id="html_41b1fc33669e41ff376623c9c6b7b02f" style="width: 100.0%; height: 100.0%;">Belmont Cragin<br>White residents: 13%</div>`)[0];
+                popup_237f36e60fae12a3027675154063ca53.setContent(html_41b1fc33669e41ff376623c9c6b7b02f);
             
+        
 
-            circle_f18b6a7b5a8e42bd9508bea562e55345.bindPopup(popup_a9558e1b66184c009e51f173bf526669)
-            ;
+        circle_c4ef9e197fc979bee78e8f69a230fd10.bindPopup(popup_237f36e60fae12a3027675154063ca53)
+        ;
 
-            
         
     
-
-            var circle_e96228d897474425ad1c1d0476124fb2 = L.circle(
-                [42.001572146349325, -87.69501265887241],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 410,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_e2fa5090e7dc4fc48aa6fb95081a6b64 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_7bdf4fc799c19d87d0008da332b66df3 = L.circle(
+                [42.001571026132616, -87.69501258919352],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 410.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_e8608947ad6e88d0eabe458f8f7c136d = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_af32cadbacd34fe8989585cff3315464 = $(`<div id="html_af32cadbacd34fe8989585cff3315464" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 41%</div>`)[0];
-                popup_e2fa5090e7dc4fc48aa6fb95081a6b64.setContent(html_af32cadbacd34fe8989585cff3315464);
+                var html_1aab9f52f3450db975032f5ad82cbd20 = $(`<div id="html_1aab9f52f3450db975032f5ad82cbd20" style="width: 100.0%; height: 100.0%;">West Ridge<br>White residents: 41%</div>`)[0];
+                popup_e8608947ad6e88d0eabe458f8f7c136d.setContent(html_1aab9f52f3450db975032f5ad82cbd20);
             
+        
 
-            circle_e96228d897474425ad1c1d0476124fb2.bindPopup(popup_e2fa5090e7dc4fc48aa6fb95081a6b64)
-            ;
+        circle_7bdf4fc799c19d87d0008da332b66df3.bindPopup(popup_e8608947ad6e88d0eabe458f8f7c136d)
+        ;
 
-            
         
     
-
-            var circle_140b3b6817644a3286ad20730e714d86 = L.circle(
-                [41.92434775700643, -87.73474016018459],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 110,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_2bccddf6addc40839250378ad3a6c8e4 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_74f8441ce0d586e5346b6b04cea4b1a1 = L.circle(
+                [41.92434707611191, -87.73473975358942],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 110.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_40be1c66ea7a7da7eb0ca12587ef7e90 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_4107630ee74e48d2b65ba46a6989ed13 = $(`<div id="html_4107630ee74e48d2b65ba46a6989ed13" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 11%</div>`)[0];
-                popup_2bccddf6addc40839250378ad3a6c8e4.setContent(html_4107630ee74e48d2b65ba46a6989ed13);
+                var html_9ab7792d387ed39860b52b17995423d2 = $(`<div id="html_9ab7792d387ed39860b52b17995423d2" style="width: 100.0%; height: 100.0%;">Hermosa<br>White residents: 11%</div>`)[0];
+                popup_40be1c66ea7a7da7eb0ca12587ef7e90.setContent(html_9ab7792d387ed39860b52b17995423d2);
             
+        
 
-            circle_140b3b6817644a3286ad20730e714d86.bindPopup(popup_2bccddf6addc40839250378ad3a6c8e4)
-            ;
+        circle_74f8441ce0d586e5346b6b04cea4b1a1.bindPopup(popup_40be1c66ea7a7da7eb0ca12587ef7e90)
+        ;
 
-            
         
     
-
-            var circle_c26c2578e8504e09a8921d46a0eb8a0f = L.circle(
-                [41.93866588769793, -87.7112106378686],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 350,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_3ed0c1baee5948619b1e95515255eb25 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_d6e01ce767fd83c69e9b8a2248e3d260 = L.circle(
+                [41.93866619536607, -87.7112105932811],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 350.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_04b30c3f049c12cc4efc471de5223618 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_40104c95aab7461bb2a393220bbf168d = $(`<div id="html_40104c95aab7461bb2a393220bbf168d" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 35%</div>`)[0];
-                popup_3ed0c1baee5948619b1e95515255eb25.setContent(html_40104c95aab7461bb2a393220bbf168d);
+                var html_ef14cbdd9ed16d2d3a750ba418dd6cc5 = $(`<div id="html_ef14cbdd9ed16d2d3a750ba418dd6cc5" style="width: 100.0%; height: 100.0%;">Avondale<br>White residents: 35%</div>`)[0];
+                popup_04b30c3f049c12cc4efc471de5223618.setContent(html_ef14cbdd9ed16d2d3a750ba418dd6cc5);
             
+        
 
-            circle_c26c2578e8504e09a8921d46a0eb8a0f.bindPopup(popup_3ed0c1baee5948619b1e95515255eb25)
-            ;
+        circle_d6e01ce767fd83c69e9b8a2248e3d260.bindPopup(popup_04b30c3f049c12cc4efc471de5223618)
+        ;
 
-            
+        
+    
+    
+            var circle_d6e7bd540fc4022f38f782fdd7a6facc = L.circle(
+                [41.92276061964821, -87.6991553432144],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 500.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
         
     
+        var popup_bf8bcbf847be46441c1fe0c82d0ad769 = L.popup({
+  "maxWidth": "100%",
+});
 
-            var circle_b0cdeae7ce044cc4bbdc6cfd230b8e98 = L.circle(
-                [41.92275985852189, -87.69915594576551],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 500,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
+        
             
-    
-            var popup_0c2c83b485e341e190bbdbcbbb207294 = L.popup({maxWidth: '100%'
+                var html_65f8a3b2b6472e56b03566d2a5cf6adc = $(`<div id="html_65f8a3b2b6472e56b03566d2a5cf6adc" style="width: 100.0%; height: 100.0%;">Logan Square<br>White residents: 50%</div>`)[0];
+                popup_bf8bcbf847be46441c1fe0c82d0ad769.setContent(html_65f8a3b2b6472e56b03566d2a5cf6adc);
             
-            });
-
-            
-                var html_b9150c324d92463ab1be56fba7304e85 = $(`<div id="html_b9150c324d92463ab1be56fba7304e85" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 50%</div>`)[0];
-                popup_0c2c83b485e341e190bbdbcbbb207294.setContent(html_b9150c324d92463ab1be56fba7304e85);
-            
+        
 
-            circle_b0cdeae7ce044cc4bbdc6cfd230b8e98.bindPopup(popup_0c2c83b485e341e190bbdbcbbb207294)
-            ;
+        circle_d6e7bd540fc4022f38f782fdd7a6facc.bindPopup(popup_bf8bcbf847be46441c1fe0c82d0ad769)
+        ;
 
-            
         
     
-
-            var circle_79a8a9269f454ba298f3f377c7e6ea0e = L.circle(
-                [41.90006984503975, -87.72091881010347],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 80,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_2a0fdbc527c24bdeb00e16389d35b4e3 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_4bc295558e7857ba5f55e6c2d8123833 = L.circle(
+                [41.90006960177982, -87.7209182384758],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 80.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_2f09f946970e424b8f334643939705ec = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_bd3c6d0f3f2a4fbf9b67d2532969d31a = $(`<div id="html_bd3c6d0f3f2a4fbf9b67d2532969d31a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 8%</div>`)[0];
-                popup_2a0fdbc527c24bdeb00e16389d35b4e3.setContent(html_bd3c6d0f3f2a4fbf9b67d2532969d31a);
+                var html_cac6e49835245ec9398821fc45345ff3 = $(`<div id="html_cac6e49835245ec9398821fc45345ff3" style="width: 100.0%; height: 100.0%;">Humboldt Park<br>White residents: 8%</div>`)[0];
+                popup_2f09f946970e424b8f334643939705ec.setContent(html_cac6e49835245ec9398821fc45345ff3);
             
+        
 
-            circle_79a8a9269f454ba298f3f377c7e6ea0e.bindPopup(popup_2a0fdbc527c24bdeb00e16389d35b4e3)
-            ;
+        circle_4bc295558e7857ba5f55e6c2d8123833.bindPopup(popup_2f09f946970e424b8f334643939705ec)
+        ;
 
-            
         
     
-
-            var circle_431dd750694245819e092c1656ee8319 = L.circle(
-                [41.9012067343156, -87.67635712603919],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 640,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_0007ac82143347b4b019b2ba4e8e8f41 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_6a5eaafff58c90613cca0e30ff7526ab = L.circle(
+                [41.90120699322966, -87.67635598921636],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 640.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_ba92f9b7fa46c4d239370db363a0f990 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_9e3dd7c8b3224a95be4d7c650b8b9849 = $(`<div id="html_9e3dd7c8b3224a95be4d7c650b8b9849" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 64%</div>`)[0];
-                popup_0007ac82143347b4b019b2ba4e8e8f41.setContent(html_9e3dd7c8b3224a95be4d7c650b8b9849);
+                var html_5b1d976ad9c8003a3038e4276154c038 = $(`<div id="html_5b1d976ad9c8003a3038e4276154c038" style="width: 100.0%; height: 100.0%;">West Town<br>White residents: 64%</div>`)[0];
+                popup_ba92f9b7fa46c4d239370db363a0f990.setContent(html_5b1d976ad9c8003a3038e4276154c038);
             
+        
 
-            circle_431dd750694245819e092c1656ee8319.bindPopup(popup_0007ac82143347b4b019b2ba4e8e8f41)
-            ;
+        circle_6a5eaafff58c90613cca0e30ff7526ab.bindPopup(popup_ba92f9b7fa46c4d239370db363a0f990)
+        ;
 
-            
         
     
-
-            var circle_f1423a939b73418abe03690bea97685c = L.circle(
-                [41.894101296113426, -87.76311182422583],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 60,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_618016ea18934500a5ee1e2cdabb699e = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_d3d19877150933b7e9d2562800dc6553 = L.circle(
+                [41.89409852002043, -87.76310827860728],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 60.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_3491a77b413e1374374f9db06ffbd67f = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_2d049cd47cd24412a8c713196bd0ef23 = $(`<div id="html_2d049cd47cd24412a8c713196bd0ef23" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 6%</div>`)[0];
-                popup_618016ea18934500a5ee1e2cdabb699e.setContent(html_2d049cd47cd24412a8c713196bd0ef23);
+                var html_aece99fefa7eb34a9271a2a6fb822724 = $(`<div id="html_aece99fefa7eb34a9271a2a6fb822724" style="width: 100.0%; height: 100.0%;">Austin<br>White residents: 6%</div>`)[0];
+                popup_3491a77b413e1374374f9db06ffbd67f.setContent(html_aece99fefa7eb34a9271a2a6fb822724);
             
+        
 
-            circle_f1423a939b73418abe03690bea97685c.bindPopup(popup_618016ea18934500a5ee1e2cdabb699e)
-            ;
+        circle_d3d19877150933b7e9d2562800dc6553.bindPopup(popup_3491a77b413e1374374f9db06ffbd67f)
+        ;
 
-            
         
     
-
-            var circle_238453a1e51f4285bfbe90c56bc8fd95 = L.circle(
-                [41.87859466819959, -87.73023251189852],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 20,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d7839916777d470abbe474d5df1cdaaf = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_fb60cf8ccee6049199927cffde5e244b = L.circle(
+                [41.87859435677811, -87.73023242840556],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 20.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_4273628d106e0c4fbe578ba6733cbd15 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_2c7499c2c20042c4ac308eb40eb58bc1 = $(`<div id="html_2c7499c2c20042c4ac308eb40eb58bc1" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 2%</div>`)[0];
-                popup_d7839916777d470abbe474d5df1cdaaf.setContent(html_2c7499c2c20042c4ac308eb40eb58bc1);
+                var html_7e5d89793c23af3a0f7193d9e693fa49 = $(`<div id="html_7e5d89793c23af3a0f7193d9e693fa49" style="width: 100.0%; height: 100.0%;">West Garfield Park<br>White residents: 2%</div>`)[0];
+                popup_4273628d106e0c4fbe578ba6733cbd15.setContent(html_7e5d89793c23af3a0f7193d9e693fa49);
             
+        
 
-            circle_238453a1e51f4285bfbe90c56bc8fd95.bindPopup(popup_d7839916777d470abbe474d5df1cdaaf)
-            ;
+        circle_fb60cf8ccee6049199927cffde5e244b.bindPopup(popup_4273628d106e0c4fbe578ba6733cbd15)
+        ;
 
-            
         
     
-
-            var circle_e1fefc9a7a9246a3b1d08a14f5154670 = L.circle(
-                [41.87891463058505, -87.70589720722788],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 60,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_6e2a35a71b0944a688e4abbf26f95ad0 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_432c99c3815bbb5bf861167ed0ea6e5f = L.circle(
+                [41.87891449481061, -87.70589713048236],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 60.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_e9088fbf4a9c416587d0067950686fb2 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_e1bdaba636b941caa956470e0b37766c = $(`<div id="html_e1bdaba636b941caa956470e0b37766c" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 6%</div>`)[0];
-                popup_6e2a35a71b0944a688e4abbf26f95ad0.setContent(html_e1bdaba636b941caa956470e0b37766c);
+                var html_94fcd5eabc01083ab8ded907e287517f = $(`<div id="html_94fcd5eabc01083ab8ded907e287517f" style="width: 100.0%; height: 100.0%;">East Garfield Park<br>White residents: 6%</div>`)[0];
+                popup_e9088fbf4a9c416587d0067950686fb2.setContent(html_94fcd5eabc01083ab8ded907e287517f);
             
+        
 
-            circle_e1fefc9a7a9246a3b1d08a14f5154670.bindPopup(popup_6e2a35a71b0944a688e4abbf26f95ad0)
-            ;
+        circle_432c99c3815bbb5bf861167ed0ea6e5f.bindPopup(popup_e9088fbf4a9c416587d0067950686fb2)
+        ;
 
-            
         
     
-
-            var circle_db4089a4275244f8997031dc82552c78 = L.circle(
-                [41.87400538488452, -87.66351788670046],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 430,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_699384416de84ff79b8aab6ba5ec80bd = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_f4dc3cea32b43d5f4b5450d560962b5e = L.circle(
+                [41.87400538215557, -87.66351754981264],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 430.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_43c0940939ab83320a27fc23b1bb5933 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_e3718f9e7e224b1796b46afa6f784b93 = $(`<div id="html_e3718f9e7e224b1796b46afa6f784b93" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 43%</div>`)[0];
-                popup_699384416de84ff79b8aab6ba5ec80bd.setContent(html_e3718f9e7e224b1796b46afa6f784b93);
+                var html_da12a9e20a5023ffedaa7de73fa1fe88 = $(`<div id="html_da12a9e20a5023ffedaa7de73fa1fe88" style="width: 100.0%; height: 100.0%;">Near West Side<br>White residents: 43%</div>`)[0];
+                popup_43c0940939ab83320a27fc23b1bb5933.setContent(html_da12a9e20a5023ffedaa7de73fa1fe88);
             
+        
 
-            circle_db4089a4275244f8997031dc82552c78.bindPopup(popup_699384416de84ff79b8aab6ba5ec80bd)
-            ;
+        circle_f4dc3cea32b43d5f4b5450d560962b5e.bindPopup(popup_43c0940939ab83320a27fc23b1bb5933)
+        ;
 
-            
         
     
-
-            var circle_87d52300cee042edb728efd991aa0916 = L.circle(
-                [41.86018959234662, -87.71721947381866],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 40,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_7443b03de4264e738f6fd4ca502b0a79 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_3ac4a5059a8e51bf346c313f8a1c081d = L.circle(
+                [41.86019001841708, -87.71722009998979],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 40.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_5fc242eb1926b17222ecdbff55f0837c = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_ca742da0a38c4de498b9e4d3f9bb38fb = $(`<div id="html_ca742da0a38c4de498b9e4d3f9bb38fb" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 4%</div>`)[0];
-                popup_7443b03de4264e738f6fd4ca502b0a79.setContent(html_ca742da0a38c4de498b9e4d3f9bb38fb);
+                var html_490ea4200bab952a44694e6f0b7ee5c2 = $(`<div id="html_490ea4200bab952a44694e6f0b7ee5c2" style="width: 100.0%; height: 100.0%;">North Lawndale<br>White residents: 4%</div>`)[0];
+                popup_5fc242eb1926b17222ecdbff55f0837c.setContent(html_490ea4200bab952a44694e6f0b7ee5c2);
             
+        
 
-            circle_87d52300cee042edb728efd991aa0916.bindPopup(popup_7443b03de4264e738f6fd4ca502b0a79)
-            ;
+        circle_3ac4a5059a8e51bf346c313f8a1c081d.bindPopup(popup_5fc242eb1926b17222ecdbff55f0837c)
+        ;
 
-            
         
     
-
-            var circle_813103eb5de54e369507d0efc0d70f2a = L.circle(
-                [41.96581207771316, -87.65587931915148],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 540,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_b84615ee48e74f84a2db577e04fa3714 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_71b080a9e844d243c06e3af885f16f0f = L.circle(
+                [41.965811969144866, -87.65587878621147],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 540.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_df764380140a56ae9964ce4ccceebe5c = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_5a4db4bc9ba442ebb45e33e8e9af655a = $(`<div id="html_5a4db4bc9ba442ebb45e33e8e9af655a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 54%</div>`)[0];
-                popup_b84615ee48e74f84a2db577e04fa3714.setContent(html_5a4db4bc9ba442ebb45e33e8e9af655a);
+                var html_ce81c2f07755997d78b19127d28dac75 = $(`<div id="html_ce81c2f07755997d78b19127d28dac75" style="width: 100.0%; height: 100.0%;">Uptown<br>White residents: 54%</div>`)[0];
+                popup_df764380140a56ae9964ce4ccceebe5c.setContent(html_ce81c2f07755997d78b19127d28dac75);
             
+        
 
-            circle_813103eb5de54e369507d0efc0d70f2a.bindPopup(popup_b84615ee48e74f84a2db577e04fa3714)
-            ;
+        circle_71b080a9e844d243c06e3af885f16f0f.bindPopup(popup_df764380140a56ae9964ce4ccceebe5c)
+        ;
 
-            
         
     
-
-            var circle_7451935320f048b0baa03d52c930acc9 = L.circle(
-                [41.83908700852653, -87.71400209568442],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 40,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_919789b9fafd4f7aba1659257d56fa54 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_d1fa0c6d64177bf057f555ec0e5b3889 = L.circle(
+                [41.83908690505541, -87.7140038069879],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 40.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_bdaefce53846590207d5d4259478e953 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_eb85cc84f4a546c9846f13f591388677 = $(`<div id="html_eb85cc84f4a546c9846f13f591388677" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 4%</div>`)[0];
-                popup_919789b9fafd4f7aba1659257d56fa54.setContent(html_eb85cc84f4a546c9846f13f591388677);
+                var html_9e71f8b7c7f734c12cde30b1ef22a824 = $(`<div id="html_9e71f8b7c7f734c12cde30b1ef22a824" style="width: 100.0%; height: 100.0%;">South Lawndale<br>White residents: 4%</div>`)[0];
+                popup_bdaefce53846590207d5d4259478e953.setContent(html_9e71f8b7c7f734c12cde30b1ef22a824);
             
+        
 
-            circle_7451935320f048b0baa03d52c930acc9.bindPopup(popup_919789b9fafd4f7aba1659257d56fa54)
-            ;
+        circle_d1fa0c6d64177bf057f555ec0e5b3889.bindPopup(popup_bdaefce53846590207d5d4259478e953)
+        ;
 
-            
         
     
-
-            var circle_dc39514ed2aa4984a612e230fc6df8a6 = L.circle(
-                [41.85026617106391, -87.66756822559354],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 210,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_ff9ed4cef069476c8662409eb9c9494c = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_657a88669a68291e136a9566b979446d = L.circle(
+                [41.850266365539134, -87.66756931196673],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 210.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_42d76194a413594e70d21dd09aef3946 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_2e75083e8d924a0b96533b318f58fb93 = $(`<div id="html_2e75083e8d924a0b96533b318f58fb93" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 21%</div>`)[0];
-                popup_ff9ed4cef069476c8662409eb9c9494c.setContent(html_2e75083e8d924a0b96533b318f58fb93);
+                var html_30123392f73a7940188a7601caa005e4 = $(`<div id="html_30123392f73a7940188a7601caa005e4" style="width: 100.0%; height: 100.0%;">Lower West Side<br>White residents: 21%</div>`)[0];
+                popup_42d76194a413594e70d21dd09aef3946.setContent(html_30123392f73a7940188a7601caa005e4);
             
+        
 
-            circle_dc39514ed2aa4984a612e230fc6df8a6.bindPopup(popup_ff9ed4cef069476c8662409eb9c9494c)
-            ;
+        circle_657a88669a68291e136a9566b979446d.bindPopup(popup_42d76194a413594e70d21dd09aef3946)
+        ;
 
-            
         
     
-
-            var circle_526d1d5e52cc4727975c4bc937d127c2 = L.circle(
-                [41.85718426592725, -87.62033482705607],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 530,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_3276d4055044405bae23fa944500ff7f = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_63808961d70686be03ca4a944b95f753 = L.circle(
+                [41.85718385765855, -87.62033462409052],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 530.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_3a81e3a09af12ff40e6420b45448abfc = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_10b0a7719e9a400896de88b3ee85b6c2 = $(`<div id="html_10b0a7719e9a400896de88b3ee85b6c2" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 53%</div>`)[0];
-                popup_3276d4055044405bae23fa944500ff7f.setContent(html_10b0a7719e9a400896de88b3ee85b6c2);
+                var html_bafc8e3f6ddbc2ab04367afcaf399645 = $(`<div id="html_bafc8e3f6ddbc2ab04367afcaf399645" style="width: 100.0%; height: 100.0%;">Near South Side<br>White residents: 53%</div>`)[0];
+                popup_3a81e3a09af12ff40e6420b45448abfc.setContent(html_bafc8e3f6ddbc2ab04367afcaf399645);
             
+        
 
-            circle_526d1d5e52cc4727975c4bc937d127c2.bindPopup(popup_3276d4055044405bae23fa944500ff7f)
-            ;
+        circle_63808961d70686be03ca4a944b95f753.bindPopup(popup_3a81e3a09af12ff40e6420b45448abfc)
+        ;
 
-            
         
     
-
-            var circle_5edb3869c9a34187842976fed14ea43a = L.circle(
-                [41.84207748674286, -87.63397369753214],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 140,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_47238452f2ff4ac6b61106f71a86000f = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_28705d4e13a0e8e19b8ac42cfdf58f9d = L.circle(
+                [41.842076115958186, -87.63397342224391],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 140.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_bc1aa40a911bf6f2a0fe1854bdee5113 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_7e4579fcd4d94bd2be31fb78f0a0ce6b = $(`<div id="html_7e4579fcd4d94bd2be31fb78f0a0ce6b" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 14%</div>`)[0];
-                popup_47238452f2ff4ac6b61106f71a86000f.setContent(html_7e4579fcd4d94bd2be31fb78f0a0ce6b);
+                var html_928496997143b257ea2555ec5721c0fd = $(`<div id="html_928496997143b257ea2555ec5721c0fd" style="width: 100.0%; height: 100.0%;">Armour Square<br>White residents: 14%</div>`)[0];
+                popup_bc1aa40a911bf6f2a0fe1854bdee5113.setContent(html_928496997143b257ea2555ec5721c0fd);
             
+        
 
-            circle_5edb3869c9a34187842976fed14ea43a.bindPopup(popup_47238452f2ff4ac6b61106f71a86000f)
-            ;
+        circle_28705d4e13a0e8e19b8ac42cfdf58f9d.bindPopup(popup_bc1aa40a911bf6f2a0fe1854bdee5113)
+        ;
 
-            
         
     
-
-            var circle_0d5b63051df14c2f94a76f14d0ebfc86 = L.circle(
-                [41.98524067386265, -87.8034502383553],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 770,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_7016c5ddc8704a309551fe7293e0537e = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_807ddda64a2b185c78ade81887876024 = L.circle(
+                [41.98524048106246, -87.80345106312633],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 770.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_0b149a9b0ce19056b644bf677ae41d63 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_d554e9c8ab3f481fab9e0ea4e1de0aca = $(`<div id="html_d554e9c8ab3f481fab9e0ea4e1de0aca" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 77%</div>`)[0];
-                popup_7016c5ddc8704a309551fe7293e0537e.setContent(html_d554e9c8ab3f481fab9e0ea4e1de0aca);
+                var html_f696c8978f7e32587a0b0b46a6078ad5 = $(`<div id="html_f696c8978f7e32587a0b0b46a6078ad5" style="width: 100.0%; height: 100.0%;">Norwood Park<br>White residents: 77%</div>`)[0];
+                popup_0b149a9b0ce19056b644bf677ae41d63.setContent(html_f696c8978f7e32587a0b0b46a6078ad5);
             
+        
 
-            circle_0d5b63051df14c2f94a76f14d0ebfc86.bindPopup(popup_7016c5ddc8704a309551fe7293e0537e)
-            ;
+        circle_807ddda64a2b185c78ade81887876024.bindPopup(popup_0b149a9b0ce19056b644bf677ae41d63)
+        ;
 
-            
         
     
-
-            var circle_74223844c8d5422dae20b7d8709f97d6 = L.circle(
-                [41.89960210642618, -87.63330943703566],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 700,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_8d25fa04b4f74a82b6a9a4b70d473035 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_7ac72091bebdc90d50e519b3f7b92ec1 = L.circle(
+                [41.89960211017744, -87.63330803674545],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 700.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_d3143df9a3c7fa32b8a5f0cb5c917b4a = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_011dd50d8829445b8ba801a1c9e850b6 = $(`<div id="html_011dd50d8829445b8ba801a1c9e850b6" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 70%</div>`)[0];
-                popup_8d25fa04b4f74a82b6a9a4b70d473035.setContent(html_011dd50d8829445b8ba801a1c9e850b6);
+                var html_79a38f089c70dcf694be0d2b4740763d = $(`<div id="html_79a38f089c70dcf694be0d2b4740763d" style="width: 100.0%; height: 100.0%;">Near North Side<br>White residents: 70%</div>`)[0];
+                popup_d3143df9a3c7fa32b8a5f0cb5c917b4a.setContent(html_79a38f089c70dcf694be0d2b4740763d);
             
+        
 
-            circle_74223844c8d5422dae20b7d8709f97d6.bindPopup(popup_8d25fa04b4f74a82b6a9a4b70d473035)
-            ;
+        circle_7ac72091bebdc90d50e519b3f7b92ec1.bindPopup(popup_d3143df9a3c7fa32b8a5f0cb5c917b4a)
+        ;
 
-            
         
     
-
-            var circle_dfce7d794b1b4aada87d881016cd15e2 = L.circle(
-                [41.878865946364506, -87.62519186960121],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 620,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_565dc82602d044629be642db4d4de371 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_b70910d3c201394c4cda5a17e359ccbd = L.circle(
+                [41.87886558329236, -87.62519214240253],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 620.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_fe204bf7afbc10103cc5921711999e90 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_1b09b63d8ac14181905861f2a4f28c30 = $(`<div id="html_1b09b63d8ac14181905861f2a4f28c30" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 62%</div>`)[0];
-                popup_565dc82602d044629be642db4d4de371.setContent(html_1b09b63d8ac14181905861f2a4f28c30);
+                var html_2e2e19f48a536b470114cbd62fcf1f84 = $(`<div id="html_2e2e19f48a536b470114cbd62fcf1f84" style="width: 100.0%; height: 100.0%;">Loop<br>White residents: 62%</div>`)[0];
+                popup_fe204bf7afbc10103cc5921711999e90.setContent(html_2e2e19f48a536b470114cbd62fcf1f84);
             
+        
 
-            circle_dfce7d794b1b4aada87d881016cd15e2.bindPopup(popup_565dc82602d044629be642db4d4de371)
-            ;
+        circle_b70910d3c201394c4cda5a17e359ccbd.bindPopup(popup_fe204bf7afbc10103cc5921711999e90)
+        ;
 
-            
         
     
-
-            var circle_24eecee8546940748fed802308256125 = L.circle(
-                [41.76157779644904, -87.57278271472944],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 30,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_0f04cca69223463087dcfa6ceffa70ee = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_bc8e5515a3d607dcbbfdaf12590eaae3 = L.circle(
+                [41.76157790726375, -87.57278198666339],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 30.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_d3d042aad2c97be5f9921694ec8e07c8 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_b461bd04616d4ac48a69bb5ed5b43814 = $(`<div id="html_b461bd04616d4ac48a69bb5ed5b43814" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 3%</div>`)[0];
-                popup_0f04cca69223463087dcfa6ceffa70ee.setContent(html_b461bd04616d4ac48a69bb5ed5b43814);
+                var html_9a97dd5cd0786a4ba3a47642f39a3801 = $(`<div id="html_9a97dd5cd0786a4ba3a47642f39a3801" style="width: 100.0%; height: 100.0%;">South Shore<br>White residents: 3%</div>`)[0];
+                popup_d3d042aad2c97be5f9921694ec8e07c8.setContent(html_9a97dd5cd0786a4ba3a47642f39a3801);
             
+        
 
-            circle_24eecee8546940748fed802308256125.bindPopup(popup_0f04cca69223463087dcfa6ceffa70ee)
-            ;
+        circle_bc8e5515a3d607dcbbfdaf12590eaae3.bindPopup(popup_d3d042aad2c97be5f9921694ec8e07c8)
+        ;
 
-            
         
     
-
-            var circle_95f4893e05f74d9db7035ce8d11d3b1f = L.circle(
-                [41.74020600057612, -87.61596996011724],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 20,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_720478d8e29241e69d126d03d3c8abd4 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_27b26aa7df3c510ad6a9ccf290606c60 = L.circle(
+                [41.74020575571638, -87.6159695226002],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 20.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_57fc7e55643b606d443680201087cf21 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_792d85b985dd4aee881ee50750ed8316 = $(`<div id="html_792d85b985dd4aee881ee50750ed8316" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 2%</div>`)[0];
-                popup_720478d8e29241e69d126d03d3c8abd4.setContent(html_792d85b985dd4aee881ee50750ed8316);
+                var html_bd938d94bd2f1fdff3a7eae7f5c184b6 = $(`<div id="html_bd938d94bd2f1fdff3a7eae7f5c184b6" style="width: 100.0%; height: 100.0%;">Chatham<br>White residents: 2%</div>`)[0];
+                popup_57fc7e55643b606d443680201087cf21.setContent(html_bd938d94bd2f1fdff3a7eae7f5c184b6);
             
+        
 
-            circle_95f4893e05f74d9db7035ce8d11d3b1f.bindPopup(popup_720478d8e29241e69d126d03d3c8abd4)
-            ;
+        circle_27b26aa7df3c510ad6a9ccf290606c60.bindPopup(popup_57fc7e55643b606d443680201087cf21)
+        ;
 
-            
         
     
-
-            var circle_03825f5bd02d4142aac4c3ffad9aa92d = L.circle(
-                [41.74419967938302, -87.5863488344573],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_85e9a40673b043f0b7697d27ad1f8e75 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_8db3ffed108bd75cc55c776f66d6f8e9 = L.circle(
+                [41.7441995339736, -87.586348317848],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_dbfd660003267efea4b2ccc672cc4ebc = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_745c19c48ec14f878c0cdbafaaeecdc8 = $(`<div id="html_745c19c48ec14f878c0cdbafaaeecdc8" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_85e9a40673b043f0b7697d27ad1f8e75.setContent(html_745c19c48ec14f878c0cdbafaaeecdc8);
+                var html_32c6263e4fb0e63eea64bc21394c9014 = $(`<div id="html_32c6263e4fb0e63eea64bc21394c9014" style="width: 100.0%; height: 100.0%;">Avalon Park<br>White residents: 1%</div>`)[0];
+                popup_dbfd660003267efea4b2ccc672cc4ebc.setContent(html_32c6263e4fb0e63eea64bc21394c9014);
             
+        
 
-            circle_03825f5bd02d4142aac4c3ffad9aa92d.bindPopup(popup_85e9a40673b043f0b7697d27ad1f8e75)
-            ;
+        circle_8db3ffed108bd75cc55c776f66d6f8e9.bindPopup(popup_dbfd660003267efea4b2ccc672cc4ebc)
+        ;
 
-            
         
     
-
-            var circle_2ee09f11c74d46cf9d8e9de3596c7067 = L.circle(
-                [41.741242815344854, -87.55142918511253],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 30,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_b768ef4d81a740a5922a136471cd8a79 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_5818602bc94895a8b4ff1311ddfbacfa = L.circle(
+                [41.74124272771002, -87.55142819696236],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 30.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_ae5d8db6312eab3625fa78152f51e560 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_bcbe688ad3e449ac90913a43a4b7aa87 = $(`<div id="html_bcbe688ad3e449ac90913a43a4b7aa87" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 3%</div>`)[0];
-                popup_b768ef4d81a740a5922a136471cd8a79.setContent(html_bcbe688ad3e449ac90913a43a4b7aa87);
+                var html_39b795ef2b0203a68e9ac30f8cd31109 = $(`<div id="html_39b795ef2b0203a68e9ac30f8cd31109" style="width: 100.0%; height: 100.0%;">South Chicago<br>White residents: 3%</div>`)[0];
+                popup_ae5d8db6312eab3625fa78152f51e560.setContent(html_39b795ef2b0203a68e9ac30f8cd31109);
             
+        
 
-            circle_2ee09f11c74d46cf9d8e9de3596c7067.bindPopup(popup_b768ef4d81a740a5922a136471cd8a79)
-            ;
+        circle_5818602bc94895a8b4ff1311ddfbacfa.bindPopup(popup_ae5d8db6312eab3625fa78152f51e560)
+        ;
 
-            
         
     
-
-            var circle_04702522bfb04ba79bdae26563d7eb6d = L.circle(
-                [41.72818223370131, -87.59647566792844],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_9b8c45e320fe4c28b0466e8f269421cd = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_9077e6dc3e50283cfa1fcd552a365bb9 = L.circle(
+                [41.72818206024997, -87.59647559556011],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_897e3f4f976e743f7aecf4b7e3f81aac = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_6079b3de562046299bd5b1c95ded1b5b = $(`<div id="html_6079b3de562046299bd5b1c95ded1b5b" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 0%</div>`)[0];
-                popup_9b8c45e320fe4c28b0466e8f269421cd.setContent(html_6079b3de562046299bd5b1c95ded1b5b);
+                var html_fa07efac97bfbbad70258adcc196d834 = $(`<div id="html_fa07efac97bfbbad70258adcc196d834" style="width: 100.0%; height: 100.0%;">Burnside<br>White residents: 0%</div>`)[0];
+                popup_897e3f4f976e743f7aecf4b7e3f81aac.setContent(html_fa07efac97bfbbad70258adcc196d834);
             
+        
 
-            circle_04702522bfb04ba79bdae26563d7eb6d.bindPopup(popup_9b8c45e320fe4c28b0466e8f269421cd)
-            ;
+        circle_9077e6dc3e50283cfa1fcd552a365bb9.bindPopup(popup_897e3f4f976e743f7aecf4b7e3f81aac)
+        ;
 
-            
         
     
-
-            var circle_0855d290c9734b19b776cf48ea1a9257 = L.circle(
-                [41.82992225222828, -87.67250270029346],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 170,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d6e135259d7c4976b2f08c50e42b4707 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_55549a77bd21b48dc8abac0862b4b395 = L.circle(
+                [41.8299223030445, -87.67250264643461],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 170.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_ef242e71ea90c945fbbeb6b6d9927844 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_da5dc9314f954890a51f8d51451c157c = $(`<div id="html_da5dc9314f954890a51f8d51451c157c" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 17%</div>`)[0];
-                popup_d6e135259d7c4976b2f08c50e42b4707.setContent(html_da5dc9314f954890a51f8d51451c157c);
+                var html_2e94c3c739e3a297d41dd0c6e566c0b7 = $(`<div id="html_2e94c3c739e3a297d41dd0c6e566c0b7" style="width: 100.0%; height: 100.0%;">Mckinley Park<br>White residents: 17%</div>`)[0];
+                popup_ef242e71ea90c945fbbeb6b6d9927844.setContent(html_2e94c3c739e3a297d41dd0c6e566c0b7);
             
+        
 
-            circle_0855d290c9734b19b776cf48ea1a9257.bindPopup(popup_d6e135259d7c4976b2f08c50e42b4707)
-            ;
+        circle_55549a77bd21b48dc8abac0862b4b395.bindPopup(popup_ef242e71ea90c945fbbeb6b6d9927844)
+        ;
 
-            
         
     
-
-            var circle_8941e2630b524d61bf9674b559da399d = L.circle(
-                [41.94422687050367, -87.65599892982176],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 780,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_adfad726922445d995201fb92ed5c1a8 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_6b15cd024e9a153897000e8da622304c = L.circle(
+                [41.944226600620034, -87.65599818145907],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 780.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_97aced6db536946e6bfd02aa2b61e0a0 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_24c1c3e72d444ac7a137617ce8a27673 = $(`<div id="html_24c1c3e72d444ac7a137617ce8a27673" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 78%</div>`)[0];
-                popup_adfad726922445d995201fb92ed5c1a8.setContent(html_24c1c3e72d444ac7a137617ce8a27673);
+                var html_79f1efc40ce5175f1e054106bc448a65 = $(`<div id="html_79f1efc40ce5175f1e054106bc448a65" style="width: 100.0%; height: 100.0%;">Lake View<br>White residents: 78%</div>`)[0];
+                popup_97aced6db536946e6bfd02aa2b61e0a0.setContent(html_79f1efc40ce5175f1e054106bc448a65);
             
+        
 
-            circle_8941e2630b524d61bf9674b559da399d.bindPopup(popup_adfad726922445d995201fb92ed5c1a8)
-            ;
+        circle_6b15cd024e9a153897000e8da622304c.bindPopup(popup_97aced6db536946e6bfd02aa2b61e0a0)
+        ;
 
-            
         
     
-
-            var circle_543ca87fa1a3459095bb2a566af89656 = L.circle(
-                [41.729676127015345, -87.57271771089653],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_50961b3219f243359d909d41262d74f5 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_ecbd2fa190dbfbdec993c55be01e25de = L.circle(
+                [41.72967642215602, -87.57271713423482],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_122ea865fc5a10c6a78665cb16af7673 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_48e79c22f892464f989555a4afbf65b1 = $(`<div id="html_48e79c22f892464f989555a4afbf65b1" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_50961b3219f243359d909d41262d74f5.setContent(html_48e79c22f892464f989555a4afbf65b1);
+                var html_2682339cebc7b469f8f345495418c2b7 = $(`<div id="html_2682339cebc7b469f8f345495418c2b7" style="width: 100.0%; height: 100.0%;">Calumet Heights<br>White residents: 1%</div>`)[0];
+                popup_122ea865fc5a10c6a78665cb16af7673.setContent(html_2682339cebc7b469f8f345495418c2b7);
             
+        
 
-            circle_543ca87fa1a3459095bb2a566af89656.bindPopup(popup_50961b3219f243359d909d41262d74f5)
-            ;
+        circle_ecbd2fa190dbfbdec993c55be01e25de.bindPopup(popup_122ea865fc5a10c6a78665cb16af7673)
+        ;
 
-            
         
     
-
-            var circle_fb52fcfabd734ad898c1adeb04f9379a = L.circle(
-                [41.70658996158545, -87.62336576896239],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_edae94c5d52f4559943b184d20499e5f = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_86d9053144bcded2118ad807f9c77b60 = L.circle(
+                [41.706587881149396, -87.6233665114884],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_cd681da46983e99f029562a43ba49ed6 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_cb5d2e3cf13a490399cae95794c8bd06 = $(`<div id="html_cb5d2e3cf13a490399cae95794c8bd06" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_edae94c5d52f4559943b184d20499e5f.setContent(html_cb5d2e3cf13a490399cae95794c8bd06);
+                var html_27e822c7e5855135692ab363004e47e3 = $(`<div id="html_27e822c7e5855135692ab363004e47e3" style="width: 100.0%; height: 100.0%;">Roseland<br>White residents: 1%</div>`)[0];
+                popup_cd681da46983e99f029562a43ba49ed6.setContent(html_27e822c7e5855135692ab363004e47e3);
             
+        
 
-            circle_fb52fcfabd734ad898c1adeb04f9379a.bindPopup(popup_edae94c5d52f4559943b184d20499e5f)
-            ;
+        circle_86d9053144bcded2118ad807f9c77b60.bindPopup(popup_cd681da46983e99f029562a43ba49ed6)
+        ;
 
-            
         
     
-
-            var circle_52a402a911184c5686814adda6501898 = L.circle(
-                [41.94779237360123, -87.68383517981742],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 780,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_761ff3faaa2e4a2aba6ad534b1e7a648 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_0bf5cdf16bb0f6427c71912c1210a782 = L.circle(
+                [41.94779158570163, -87.68383494254573],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 780.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_0cbe8d51d7db8852cdd5a717fdf55aa3 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_154d255be58c4d88ab676b4f5e5cadc6 = $(`<div id="html_154d255be58c4d88ab676b4f5e5cadc6" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 78%</div>`)[0];
-                popup_761ff3faaa2e4a2aba6ad534b1e7a648.setContent(html_154d255be58c4d88ab676b4f5e5cadc6);
+                var html_479f19f303a10d79a391ec52b29306d0 = $(`<div id="html_479f19f303a10d79a391ec52b29306d0" style="width: 100.0%; height: 100.0%;">North Center<br>White residents: 78%</div>`)[0];
+                popup_0cbe8d51d7db8852cdd5a717fdf55aa3.setContent(html_479f19f303a10d79a391ec52b29306d0);
             
+        
 
-            circle_52a402a911184c5686814adda6501898.bindPopup(popup_761ff3faaa2e4a2aba6ad534b1e7a648)
-            ;
+        circle_0bf5cdf16bb0f6427c71912c1210a782.bindPopup(popup_0cbe8d51d7db8852cdd5a717fdf55aa3)
+        ;
 
-            
         
     
-
-            var circle_cfca70147f3c425181cf0a69e3320a37 = L.circle(
-                [41.70612706247851, -87.59825466721087],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 100,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_abf96080841e48d487c25c6cc879a9b9 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_5e034728fe4972833eefea3a398e3201 = L.circle(
+                [41.70612575151827, -87.59825583828203],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 100.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_ce6536348d36c96ea5b3b584611d9b53 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_199840c9fb474bb999a44e73c4d1382b = $(`<div id="html_199840c9fb474bb999a44e73c4d1382b" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 10%</div>`)[0];
-                popup_abf96080841e48d487c25c6cc879a9b9.setContent(html_199840c9fb474bb999a44e73c4d1382b);
+                var html_692db15114cf9cb2cab7b6314671e920 = $(`<div id="html_692db15114cf9cb2cab7b6314671e920" style="width: 100.0%; height: 100.0%;">Pullman<br>White residents: 10%</div>`)[0];
+                popup_ce6536348d36c96ea5b3b584611d9b53.setContent(html_692db15114cf9cb2cab7b6314671e920);
             
+        
 
-            circle_cfca70147f3c425181cf0a69e3320a37.bindPopup(popup_abf96080841e48d487c25c6cc879a9b9)
-            ;
+        circle_5e034728fe4972833eefea3a398e3201.bindPopup(popup_ce6536348d36c96ea5b3b584611d9b53)
+        ;
 
-            
         
     
-
-            var circle_e494ff60f6fe4d458dee50e8316b4c60 = L.circle(
-                [41.69063701237842, -87.57005674804512],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 40,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_992e8e157f82461b822773c645b89a38 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_da1bdc222dc76c55a932b7e2087dc780 = L.circle(
+                [41.69063334642371, -87.57005826858894],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 40.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_888d3170035b8b93eca732a1e5d150b8 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_c6ff56aca188401e9e49d392ed305df8 = $(`<div id="html_c6ff56aca188401e9e49d392ed305df8" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 4%</div>`)[0];
-                popup_992e8e157f82461b822773c645b89a38.setContent(html_c6ff56aca188401e9e49d392ed305df8);
+                var html_052170524701e69b1f9548979a8eed88 = $(`<div id="html_052170524701e69b1f9548979a8eed88" style="width: 100.0%; height: 100.0%;">South Deering<br>White residents: 4%</div>`)[0];
+                popup_888d3170035b8b93eca732a1e5d150b8.setContent(html_052170524701e69b1f9548979a8eed88);
             
+        
 
-            circle_e494ff60f6fe4d458dee50e8316b4c60.bindPopup(popup_992e8e157f82461b822773c645b89a38)
-            ;
+        circle_da1bdc222dc76c55a932b7e2087dc780.bindPopup(popup_888d3170035b8b93eca732a1e5d150b8)
+        ;
 
-            
         
     
-
-            var circle_8c80b56452b84ac4bd198371ebeddbf1 = L.circle(
-                [41.707313961745264, -87.53490233790232],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 140,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_a529eb82ad7148149a0ad8f7bd501203 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_0feee43521a218c71ebcdc1a1e2e19a3 = L.circle(
+                [41.70731144819835, -87.53490290119508],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 140.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_65822ac04d0e977ae9b2d4494f612e7e = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_d3a5b4cbd7914d5f8805276dc99cef85 = $(`<div id="html_d3a5b4cbd7914d5f8805276dc99cef85" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 14%</div>`)[0];
-                popup_a529eb82ad7148149a0ad8f7bd501203.setContent(html_d3a5b4cbd7914d5f8805276dc99cef85);
+                var html_d920fc48172c0c27f3177cf04461facb = $(`<div id="html_d920fc48172c0c27f3177cf04461facb" style="width: 100.0%; height: 100.0%;">East Side<br>White residents: 14%</div>`)[0];
+                popup_65822ac04d0e977ae9b2d4494f612e7e.setContent(html_d920fc48172c0c27f3177cf04461facb);
             
+        
 
-            circle_8c80b56452b84ac4bd198371ebeddbf1.bindPopup(popup_a529eb82ad7148149a0ad8f7bd501203)
-            ;
+        circle_0feee43521a218c71ebcdc1a1e2e19a3.bindPopup(popup_65822ac04d0e977ae9b2d4494f612e7e)
+        ;
 
-            
         
     
-
-            var circle_2072a5406fb2443f96854d7f4162ac99 = L.circle(
-                [41.67382005041712, -87.63574016612793],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_5db44eb34dc34e50be2c33593b0bc67d = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_1ef27c9a4aac6a4648ccd2d99f3ca928 = L.circle(
+                [41.67381990356318, -87.63573977677689],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_e38166b7214aa4e655b0ee496e91022b = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_2041139457da441d961efcdc307a5841 = $(`<div id="html_2041139457da441d961efcdc307a5841" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_5db44eb34dc34e50be2c33593b0bc67d.setContent(html_2041139457da441d961efcdc307a5841);
+                var html_cb2d20d16bdc3c88bacaeee912931cd8 = $(`<div id="html_cb2d20d16bdc3c88bacaeee912931cd8" style="width: 100.0%; height: 100.0%;">West Pullman<br>White residents: 1%</div>`)[0];
+                popup_e38166b7214aa4e655b0ee496e91022b.setContent(html_cb2d20d16bdc3c88bacaeee912931cd8);
             
+        
 
-            circle_2072a5406fb2443f96854d7f4162ac99.bindPopup(popup_5db44eb34dc34e50be2c33593b0bc67d)
-            ;
+        circle_1ef27c9a4aac6a4648ccd2d99f3ca928.bindPopup(popup_e38166b7214aa4e655b0ee496e91022b)
+        ;
 
-            
         
     
-
-            var circle_7841d2ac14314ff09a37876cfb36c166 = L.circle(
-                [41.66013746994187, -87.60284873294681],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_b2d2b5356644436cb1cbbd07ba5728e4 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_c9fbade47b6ec6d0310e77d8c3bae33f = L.circle(
+                [41.66013604988954, -87.60284763998973],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_8cef5e20d7e948294a34c8c3d432e9ae = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_61c0e2cb7d0c4973ba168114bccebc16 = $(`<div id="html_61c0e2cb7d0c4973ba168114bccebc16" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_b2d2b5356644436cb1cbbd07ba5728e4.setContent(html_61c0e2cb7d0c4973ba168114bccebc16);
+                var html_ade0a9c851c77f84847556c378d55e48 = $(`<div id="html_ade0a9c851c77f84847556c378d55e48" style="width: 100.0%; height: 100.0%;">Riverdale<br>White residents: 1%</div>`)[0];
+                popup_8cef5e20d7e948294a34c8c3d432e9ae.setContent(html_ade0a9c851c77f84847556c378d55e48);
             
+        
 
-            circle_7841d2ac14314ff09a37876cfb36c166.bindPopup(popup_b2d2b5356644436cb1cbbd07ba5728e4)
-            ;
+        circle_c9fbade47b6ec6d0310e77d8c3bae33f.bindPopup(popup_8cef5e20d7e948294a34c8c3d432e9ae)
+        ;
 
-            
         
     
-
-            var circle_458dc8f85bd24a8aac9b5c0c0ec6eaf8 = L.circle(
-                [41.66053490476759, -87.54657542639667],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 350,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_f4ebab1857be41309d489a0349a4b9f8 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_ddc3f3aca8a58d7fc717b96bc40f1034 = L.circle(
+                [41.660534062397716, -87.54657810906927],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 350.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_96bfbadd8bb743bb66d746ad32a23732 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_a59fc51260dd4a49a88cb1ba948ea7f5 = $(`<div id="html_a59fc51260dd4a49a88cb1ba948ea7f5" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 35%</div>`)[0];
-                popup_f4ebab1857be41309d489a0349a4b9f8.setContent(html_a59fc51260dd4a49a88cb1ba948ea7f5);
+                var html_9bab102625d46247e339e2260c7390cf = $(`<div id="html_9bab102625d46247e339e2260c7390cf" style="width: 100.0%; height: 100.0%;">Hegewisch<br>White residents: 35%</div>`)[0];
+                popup_96bfbadd8bb743bb66d746ad32a23732.setContent(html_9bab102625d46247e339e2260c7390cf);
             
+        
 
-            circle_458dc8f85bd24a8aac9b5c0c0ec6eaf8.bindPopup(popup_f4ebab1857be41309d489a0349a4b9f8)
-            ;
+        circle_ddc3f3aca8a58d7fc717b96bc40f1034.bindPopup(popup_96bfbadd8bb743bb66d746ad32a23732)
+        ;
 
-            
         
     
-
-            var circle_68cd1275b9664fb2accd9bc10dee9cc6 = L.circle(
-                [41.796185611808966, -87.76423968103695],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 420,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_c5bc5545418f45b5ba02aaa68b45b32c = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_704d0e94a6f582412bd087800509a650 = L.circle(
+                [41.79618623540766, -87.76424202228735],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 420.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_7c5a828be8583bf677e408611ae0c508 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_3c3a1056df4f41fcbf2f36fb81efbf9a = $(`<div id="html_3c3a1056df4f41fcbf2f36fb81efbf9a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 42%</div>`)[0];
-                popup_c5bc5545418f45b5ba02aaa68b45b32c.setContent(html_3c3a1056df4f41fcbf2f36fb81efbf9a);
+                var html_c30f41db572f0f1575d593da9f99e84b = $(`<div id="html_c30f41db572f0f1575d593da9f99e84b" style="width: 100.0%; height: 100.0%;">Garfield Ridge<br>White residents: 42%</div>`)[0];
+                popup_7c5a828be8583bf677e408611ae0c508.setContent(html_c30f41db572f0f1575d593da9f99e84b);
             
+        
 
-            circle_68cd1275b9664fb2accd9bc10dee9cc6.bindPopup(popup_c5bc5545418f45b5ba02aaa68b45b32c)
-            ;
+        circle_704d0e94a6f582412bd087800509a650.bindPopup(popup_7c5a828be8583bf677e408611ae0c508)
+        ;
 
-            
         
     
-
-            var circle_81a8e75217124e70a60c926aa101ca1c = L.circle(
-                [41.810879571562666, -87.7263628391597],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 150,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_dc460dbef52e4235a4708dfc210aaacf = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_642ce48c60d15bce4352a0248f69727d = L.circle(
+                [41.81087900695085, -87.72636332464587],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 150.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_aafe43929d234895ad85a8582a4031a8 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_403b3ddea4a840ed9d06f02d3e726206 = $(`<div id="html_403b3ddea4a840ed9d06f02d3e726206" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 15%</div>`)[0];
-                popup_dc460dbef52e4235a4708dfc210aaacf.setContent(html_403b3ddea4a840ed9d06f02d3e726206);
+                var html_20b073e7d1b0627a4f6b64be7e90d0fb = $(`<div id="html_20b073e7d1b0627a4f6b64be7e90d0fb" style="width: 100.0%; height: 100.0%;">Archer Heights<br>White residents: 15%</div>`)[0];
+                popup_aafe43929d234895ad85a8582a4031a8.setContent(html_20b073e7d1b0627a4f6b64be7e90d0fb);
             
+        
 
-            circle_81a8e75217124e70a60c926aa101ca1c.bindPopup(popup_dc460dbef52e4235a4708dfc210aaacf)
-            ;
+        circle_642ce48c60d15bce4352a0248f69727d.bindPopup(popup_aafe43929d234895ad85a8582a4031a8)
+        ;
 
-            
         
     
-
-            var circle_cfc37e4dce5c4484979864d39b9fd22b = L.circle(
-                [41.81736679935858, -87.69886064412809],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 70,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_19befec3217c4927bc5a55604030fd11 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_5cbb69284903215ab418d5cca122c24e = L.circle(
+                [41.81736620707476, -87.69886079733992],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 70.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_88106845b9ce0671584ba4f5bbab5d87 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_4cd1fdaf88c04a00bfbc6ae25f5babbe = $(`<div id="html_4cd1fdaf88c04a00bfbc6ae25f5babbe" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 7%</div>`)[0];
-                popup_19befec3217c4927bc5a55604030fd11.setContent(html_4cd1fdaf88c04a00bfbc6ae25f5babbe);
+                var html_cc453c0e60581cfa81a2b419923b36c5 = $(`<div id="html_cc453c0e60581cfa81a2b419923b36c5" style="width: 100.0%; height: 100.0%;">Brighton Park<br>White residents: 7%</div>`)[0];
+                popup_88106845b9ce0671584ba4f5bbab5d87.setContent(html_cc453c0e60581cfa81a2b419923b36c5);
             
+        
 
-            circle_cfc37e4dce5c4484979864d39b9fd22b.bindPopup(popup_19befec3217c4927bc5a55604030fd11)
-            ;
+        circle_5cbb69284903215ab418d5cca122c24e.bindPopup(popup_88106845b9ce0671584ba4f5bbab5d87)
+        ;
 
-            
         
     
-
-            var circle_dc3fcbe25bf54bcc9af3c95643c0a7c0 = L.circle(
-                [41.836150660976514, -87.64878824824524],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 340,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_3e1fa28eb28b4f188b784ce0463cb61c = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_1ffb21515b5d4909d8c0a2edf71d0f9f = L.circle(
+                [41.836150153942015, -87.64878795192939],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 340.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_c5703789c24699dbbd64ef84228e5e3e = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_5e17f392ec4b40ce938cbfdfaf18f82a = $(`<div id="html_5e17f392ec4b40ce938cbfdfaf18f82a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 34%</div>`)[0];
-                popup_3e1fa28eb28b4f188b784ce0463cb61c.setContent(html_5e17f392ec4b40ce938cbfdfaf18f82a);
+                var html_0475ffa590e579c62efd590531e4a24b = $(`<div id="html_0475ffa590e579c62efd590531e4a24b" style="width: 100.0%; height: 100.0%;">Bridgeport<br>White residents: 34%</div>`)[0];
+                popup_c5703789c24699dbbd64ef84228e5e3e.setContent(html_0475ffa590e579c62efd590531e4a24b);
             
+        
 
-            circle_dc3fcbe25bf54bcc9af3c95643c0a7c0.bindPopup(popup_3e1fa28eb28b4f188b784ce0463cb61c)
-            ;
+        circle_1ffb21515b5d4909d8c0a2edf71d0f9f.bindPopup(popup_c5703789c24699dbbd64ef84228e5e3e)
+        ;
 
-            
         
     
-
-            var circle_6893e20b5bcf454f8e04c860c7293750 = L.circle(
-                [41.809018523203044, -87.65916684500394],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 130,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_cb082519776d4e52b95fa903ae622bb0 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_475d01535e66620b786ef7f07f3c81b2 = L.circle(
+                [41.80901824912724, -87.65916659921116],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 130.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_d3b54c33468d25586093ac6f899533cb = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_a41f87b3e5a24217af3ce479291c7d57 = $(`<div id="html_a41f87b3e5a24217af3ce479291c7d57" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 13%</div>`)[0];
-                popup_cb082519776d4e52b95fa903ae622bb0.setContent(html_a41f87b3e5a24217af3ce479291c7d57);
+                var html_1c1921fb8c37b3b146167d44e3061a15 = $(`<div id="html_1c1921fb8c37b3b146167d44e3061a15" style="width: 100.0%; height: 100.0%;">New City<br>White residents: 13%</div>`)[0];
+                popup_d3b54c33468d25586093ac6f899533cb.setContent(html_1c1921fb8c37b3b146167d44e3061a15);
             
+        
 
-            circle_6893e20b5bcf454f8e04c860c7293750.bindPopup(popup_cb082519776d4e52b95fa903ae622bb0)
-            ;
+        circle_475d01535e66620b786ef7f07f3c81b2.bindPopup(popup_d3b54c33468d25586093ac6f899533cb)
+        ;
 
-            
         
     
-
-            var circle_f886376af8424a04a3ff3c75de6a8707 = L.circle(
-                [41.79298198528588, -87.72420790440165],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 140,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_1e14191546794152ba645146af88a5ca = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_0f9bca883ed11a4f5a1d51e204825d53 = L.circle(
+                [41.79298190235968, -87.72420819390591],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 140.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_3d15355cb83ec2ac623774199f182670 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_f3181acccbf5481bb5fd8eb7e4aa5987 = $(`<div id="html_f3181acccbf5481bb5fd8eb7e4aa5987" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 14%</div>`)[0];
-                popup_1e14191546794152ba645146af88a5ca.setContent(html_f3181acccbf5481bb5fd8eb7e4aa5987);
+                var html_21b16b3977ab8e10b87517f5970d6303 = $(`<div id="html_21b16b3977ab8e10b87517f5970d6303" style="width: 100.0%; height: 100.0%;">West Elsdon<br>White residents: 14%</div>`)[0];
+                popup_3d15355cb83ec2ac623774199f182670.setContent(html_21b16b3977ab8e10b87517f5970d6303);
             
+        
 
-            circle_f886376af8424a04a3ff3c75de6a8707.bindPopup(popup_1e14191546794152ba645146af88a5ca)
-            ;
+        circle_0f9bca883ed11a4f5a1d51e204825d53.bindPopup(popup_3d15355cb83ec2ac623774199f182670)
+        ;
 
-            
         
     
-
-            var circle_0a43d2c987ce487e960f78bf6ea9b8ef = L.circle(
-                [41.795430626062874, -87.69643520920069],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 40,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_b9b650098cf84366a3612ce7b70cb325 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_287c693e4a8bf11157758118cab6d6b0 = L.circle(
+                [41.79543063021732, -87.69643523246914],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 40.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_91d20ec9bbae65c36021e99df8c03920 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_2032a195db8347c38bd058028cd50573 = $(`<div id="html_2032a195db8347c38bd058028cd50573" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 4%</div>`)[0];
-                popup_b9b650098cf84366a3612ce7b70cb325.setContent(html_2032a195db8347c38bd058028cd50573);
+                var html_b9e423a814e4d725f58cb44c7fdb09b0 = $(`<div id="html_b9e423a814e4d725f58cb44c7fdb09b0" style="width: 100.0%; height: 100.0%;">Gage Park<br>White residents: 4%</div>`)[0];
+                popup_91d20ec9bbae65c36021e99df8c03920.setContent(html_b9e423a814e4d725f58cb44c7fdb09b0);
             
+        
 
-            circle_0a43d2c987ce487e960f78bf6ea9b8ef.bindPopup(popup_b9b650098cf84366a3612ce7b70cb325)
-            ;
+        circle_287c693e4a8bf11157758118cab6d6b0.bindPopup(popup_91d20ec9bbae65c36021e99df8c03920)
+        ;
 
-            
         
     
-
-            var circle_3a0df34fe7334be1b39615227945fcb8 = L.circle(
-                [41.77958149035263, -87.7685110312481],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 420,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_1322abb7f22b488d87891eb9b3dc4242 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_63853e32ac822066da6c7a3600648cb9 = L.circle(
+                [41.779582886880576, -87.76851084902061],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 420.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_b1771bf5cc6ece9ef9e640a339112314 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_bd8b0d3f10924bd78d934d948034f686 = $(`<div id="html_bd8b0d3f10924bd78d934d948034f686" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 42%</div>`)[0];
-                popup_1322abb7f22b488d87891eb9b3dc4242.setContent(html_bd8b0d3f10924bd78d934d948034f686);
+                var html_c1ad5f8a8105b71a8b2bbc2800a12586 = $(`<div id="html_c1ad5f8a8105b71a8b2bbc2800a12586" style="width: 100.0%; height: 100.0%;">Clearing<br>White residents: 42%</div>`)[0];
+                popup_b1771bf5cc6ece9ef9e640a339112314.setContent(html_c1ad5f8a8105b71a8b2bbc2800a12586);
             
+        
 
-            circle_3a0df34fe7334be1b39615227945fcb8.bindPopup(popup_1322abb7f22b488d87891eb9b3dc4242)
-            ;
+        circle_63853e32ac822066da6c7a3600648cb9.bindPopup(popup_b1771bf5cc6ece9ef9e640a339112314)
+        ;
 
-            
         
     
-
-            var circle_f5fb30b2921e4d588295bdca63183ccc = L.circle(
-                [41.76977903154135, -87.72692933445079],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 130,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_40b87008373040adbdc3f363bd78da58 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_b2213a45dbf3bec79d41e3163ef1fa30 = L.circle(
+                [41.769778057969795, -87.72692984254553],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 130.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_47fd0f74de6291ebe1d10c85dab8b329 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_40872bf71146466eacb988030ad8bbb0 = $(`<div id="html_40872bf71146466eacb988030ad8bbb0" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 13%</div>`)[0];
-                popup_40b87008373040adbdc3f363bd78da58.setContent(html_40872bf71146466eacb988030ad8bbb0);
+                var html_490e83eab9d9ff60ab44b0fc55e838a6 = $(`<div id="html_490e83eab9d9ff60ab44b0fc55e838a6" style="width: 100.0%; height: 100.0%;">West Lawn<br>White residents: 13%</div>`)[0];
+                popup_47fd0f74de6291ebe1d10c85dab8b329.setContent(html_490e83eab9d9ff60ab44b0fc55e838a6);
             
+        
 
-            circle_f5fb30b2921e4d588295bdca63183ccc.bindPopup(popup_40b87008373040adbdc3f363bd78da58)
-            ;
+        circle_b2213a45dbf3bec79d41e3163ef1fa30.bindPopup(popup_47fd0f74de6291ebe1d10c85dab8b329)
+        ;
 
-            
         
     
-
-            var circle_0ebe3548e4de4a8d87a1abcdd55d4352 = L.circle(
-                [41.77184915902873, -87.69566636418595],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 30,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_f2b8325cd9004716ae9f9654ba4fb5e4 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_f1683b23dd365fc81265a80127f2e307 = L.circle(
+                [41.77184851438386, -87.69566634198819],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 30.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_1af11235a5a513c4a4f72de1dfaa7660 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_cbf989cfe87a47a7a54c8534053a2dad = $(`<div id="html_cbf989cfe87a47a7a54c8534053a2dad" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 3%</div>`)[0];
-                popup_f2b8325cd9004716ae9f9654ba4fb5e4.setContent(html_cbf989cfe87a47a7a54c8534053a2dad);
+                var html_365c953dca566974df92d1c46d4858da = $(`<div id="html_365c953dca566974df92d1c46d4858da" style="width: 100.0%; height: 100.0%;">Chicago Lawn<br>White residents: 3%</div>`)[0];
+                popup_1af11235a5a513c4a4f72de1dfaa7660.setContent(html_365c953dca566974df92d1c46d4858da);
             
+        
 
-            circle_0ebe3548e4de4a8d87a1abcdd55d4352.bindPopup(popup_f2b8325cd9004716ae9f9654ba4fb5e4)
-            ;
+        circle_f1683b23dd365fc81265a80127f2e307.bindPopup(popup_1af11235a5a513c4a4f72de1dfaa7660)
+        ;
 
-            
         
     
-
-            var circle_30e73c0d50294ca59d19a3ec8f5afe1b = L.circle(
-                [41.77593028944098, -87.66659636148363],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 20,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d44cc105b6c3490484551a2cd66b935e = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_0a3157e97e87b402768ebdacd9e6f95c = L.circle(
+                [41.77592882656603, -87.6665962652966],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 20.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_5a6993c680b86a0886b9524142b33dba = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_bcd679d88edc4c5daab4f33d180f4305 = $(`<div id="html_bcd679d88edc4c5daab4f33d180f4305" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 2%</div>`)[0];
-                popup_d44cc105b6c3490484551a2cd66b935e.setContent(html_bcd679d88edc4c5daab4f33d180f4305);
+                var html_4f41f956d803097e6d68c5a4dce711b9 = $(`<div id="html_4f41f956d803097e6d68c5a4dce711b9" style="width: 100.0%; height: 100.0%;">West Englewood<br>White residents: 2%</div>`)[0];
+                popup_5a6993c680b86a0886b9524142b33dba.setContent(html_4f41f956d803097e6d68c5a4dce711b9);
             
+        
 
-            circle_30e73c0d50294ca59d19a3ec8f5afe1b.bindPopup(popup_d44cc105b6c3490484551a2cd66b935e)
-            ;
+        circle_0a3157e97e87b402768ebdacd9e6f95c.bindPopup(popup_5a6993c680b86a0886b9524142b33dba)
+        ;
 
-            
         
     
-
-            var circle_bb2f211347ad408b9e769edda793c4df = L.circle(
-                [41.77719770252813, -87.64249719974059],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d59381a9f99841919f3db5ede069c7e4 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_cc213370c35071754677d76f60e97dc0 = L.circle(
+                [41.77719625382722, -87.64249752710045],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_aac49115bf7a890565374ea1575bf27b = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_bffc0d6d13224721a499c3d4420b4f39 = $(`<div id="html_bffc0d6d13224721a499c3d4420b4f39" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_d59381a9f99841919f3db5ede069c7e4.setContent(html_bffc0d6d13224721a499c3d4420b4f39);
+                var html_80ba1d22cbe2ea58b8ef563fb2cc8293 = $(`<div id="html_80ba1d22cbe2ea58b8ef563fb2cc8293" style="width: 100.0%; height: 100.0%;">Englewood<br>White residents: 1%</div>`)[0];
+                popup_aac49115bf7a890565374ea1575bf27b.setContent(html_80ba1d22cbe2ea58b8ef563fb2cc8293);
             
+        
 
-            circle_bb2f211347ad408b9e769edda793c4df.bindPopup(popup_d59381a9f99841919f3db5ede069c7e4)
-            ;
+        circle_cc213370c35071754677d76f60e97dc0.bindPopup(popup_aac49115bf7a890565374ea1575bf27b)
+        ;
 
-            
         
     
-
-            var circle_926d60b6b86d49f4953d4e9235f5c366 = L.circle(
-                [41.763247073626026, -87.61613416907454],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d3eea7d1a7004801bf6a12649fbcea6d = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_9c68eaf16ea082e960c7ca9061d89b51 = L.circle(
+                [41.76324679805588, -87.61613411121004],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_85734593eb10c42d2ed0010eb6cbbc32 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_cced5316f95e45bb91daa0fbaa59554a = $(`<div id="html_cced5316f95e45bb91daa0fbaa59554a" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_d3eea7d1a7004801bf6a12649fbcea6d.setContent(html_cced5316f95e45bb91daa0fbaa59554a);
+                var html_1d1c7e4aae60c37982ae89e3fab19b3d = $(`<div id="html_1d1c7e4aae60c37982ae89e3fab19b3d" style="width: 100.0%; height: 100.0%;">Greater Grand Crossing<br>White residents: 1%</div>`)[0];
+                popup_85734593eb10c42d2ed0010eb6cbbc32.setContent(html_1d1c7e4aae60c37982ae89e3fab19b3d);
             
+        
 
-            circle_926d60b6b86d49f4953d4e9235f5c366.bindPopup(popup_d3eea7d1a7004801bf6a12649fbcea6d)
-            ;
+        circle_9c68eaf16ea082e960c7ca9061d89b51.bindPopup(popup_85734593eb10c42d2ed0010eb6cbbc32)
+        ;
 
-            
         
     
-
-            var circle_ad541787117e47be9d29fd9136b5e09c = L.circle(
-                [41.9226861178851, -87.64948972103547],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 790,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_4572aed4f39b4885a3e65e729edfd544 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_a9b2d2b3622ebf555bb27e179e72eaf5 = L.circle(
+                [41.922686283519134, -87.64948872887054],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 790.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_868b50eb0539cc85a8934d394982f790 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_4e15f31dde6a4485a6b2867fc36daf23 = $(`<div id="html_4e15f31dde6a4485a6b2867fc36daf23" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 79%</div>`)[0];
-                popup_4572aed4f39b4885a3e65e729edfd544.setContent(html_4e15f31dde6a4485a6b2867fc36daf23);
+                var html_a4b7ebbb16fef376eb1e564e19cdbb57 = $(`<div id="html_a4b7ebbb16fef376eb1e564e19cdbb57" style="width: 100.0%; height: 100.0%;">Lincoln Park<br>White residents: 79%</div>`)[0];
+                popup_868b50eb0539cc85a8934d394982f790.setContent(html_a4b7ebbb16fef376eb1e564e19cdbb57);
             
+        
 
-            circle_ad541787117e47be9d29fd9136b5e09c.bindPopup(popup_4572aed4f39b4885a3e65e729edfd544)
-            ;
+        circle_a9b2d2b3622ebf555bb27e179e72eaf5.bindPopup(popup_868b50eb0539cc85a8934d394982f790)
+        ;
 
-            
         
     
-
-            var circle_792ad22f42ae48218edb5d0ff820ebed = L.circle(
-                [41.74575691418482, -87.70836548832601],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 90,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_a340c60aee81438290e244ed465472e1 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_4e8a3b8ad389c05793da361fb36f019d = L.circle(
+                [41.745757712035456, -87.70836570427858],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 90.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_2cfcf8bdeb030e7902303eeb6766510e = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_6cd8c43fc5ca42b0842a7f6149bffa43 = $(`<div id="html_6cd8c43fc5ca42b0842a7f6149bffa43" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 9%</div>`)[0];
-                popup_a340c60aee81438290e244ed465472e1.setContent(html_6cd8c43fc5ca42b0842a7f6149bffa43);
+                var html_61c68862e1507a869b7edc69455ac609 = $(`<div id="html_61c68862e1507a869b7edc69455ac609" style="width: 100.0%; height: 100.0%;">Ashburn<br>White residents: 9%</div>`)[0];
+                popup_2cfcf8bdeb030e7902303eeb6766510e.setContent(html_61c68862e1507a869b7edc69455ac609);
             
+        
 
-            circle_792ad22f42ae48218edb5d0ff820ebed.bindPopup(popup_a340c60aee81438290e244ed465472e1)
-            ;
+        circle_4e8a3b8ad389c05793da361fb36f019d.bindPopup(popup_2cfcf8bdeb030e7902303eeb6766510e)
+        ;
 
-            
         
     
-
-            var circle_820494e028e94ced8960f1e7302b2c4c = L.circle(
-                [41.74420543691773, -87.65630678738879],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d9da441cfd5e486d88101df7727a370c = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_2049c2c11ec147783c72c429e6a113de = L.circle(
+                [41.744205145536185, -87.65630598618023],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_8b323443db60c2ad78b7a56925d0e08f = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_016b8c4b1c254d8a9f224a97d62016aa = $(`<div id="html_016b8c4b1c254d8a9f224a97d62016aa" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_d9da441cfd5e486d88101df7727a370c.setContent(html_016b8c4b1c254d8a9f224a97d62016aa);
+                var html_80a7d5eb6370bc72c1e6b65c85019516 = $(`<div id="html_80a7d5eb6370bc72c1e6b65c85019516" style="width: 100.0%; height: 100.0%;">Auburn Gresham<br>White residents: 1%</div>`)[0];
+                popup_8b323443db60c2ad78b7a56925d0e08f.setContent(html_80a7d5eb6370bc72c1e6b65c85019516);
             
+        
 
-            circle_820494e028e94ced8960f1e7302b2c4c.bindPopup(popup_d9da441cfd5e486d88101df7727a370c)
-            ;
+        circle_2049c2c11ec147783c72c429e6a113de.bindPopup(popup_8b323443db60c2ad78b7a56925d0e08f)
+        ;
 
-            
         
     
-
-            var circle_4a97478434764fa4bc813448ac7aa021 = L.circle(
-                [41.71314972583588, -87.67507504919683],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 580,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d050c6b0a1cd4ab88a7e39d027fa3616 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_926d68856ff997dba93ae821ce6766e9 = L.circle(
+                [41.713148611197795, -87.6750753123583],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 580.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_8a6a6a94003cfb29ed33123aab417d63 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_6227a6e799fb44c88179887c47ce7aca = $(`<div id="html_6227a6e799fb44c88179887c47ce7aca" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 58%</div>`)[0];
-                popup_d050c6b0a1cd4ab88a7e39d027fa3616.setContent(html_6227a6e799fb44c88179887c47ce7aca);
+                var html_727c77a49a2b51e6f671c9fdabe85f24 = $(`<div id="html_727c77a49a2b51e6f671c9fdabe85f24" style="width: 100.0%; height: 100.0%;">Beverly<br>White residents: 58%</div>`)[0];
+                popup_8a6a6a94003cfb29ed33123aab417d63.setContent(html_727c77a49a2b51e6f671c9fdabe85f24);
             
+        
 
-            circle_4a97478434764fa4bc813448ac7aa021.bindPopup(popup_d050c6b0a1cd4ab88a7e39d027fa3616)
-            ;
+        circle_926d68856ff997dba93ae821ce6766e9.bindPopup(popup_8a6a6a94003cfb29ed33123aab417d63)
+        ;
 
-            
         
     
-
-            var circle_ed4b7adff23a46cda3c3905745cc7f65 = L.circle(
-                [41.71749388292614, -87.64889548780167],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 10,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_d7c353b6637a4841bdab08596cfd31d0 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_51115b7c1587e8251866787b560f8470 = L.circle(
+                [41.717493035323415, -87.64889507208844],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_329437f664232091fbb914eec483f9b0 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_ca8e542c1ad349e69e31779b05dd14e5 = $(`<div id="html_ca8e542c1ad349e69e31779b05dd14e5" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 1%</div>`)[0];
-                popup_d7c353b6637a4841bdab08596cfd31d0.setContent(html_ca8e542c1ad349e69e31779b05dd14e5);
+                var html_e58009bf183b110292c17c79f6d37b36 = $(`<div id="html_e58009bf183b110292c17c79f6d37b36" style="width: 100.0%; height: 100.0%;">Washington Heights<br>White residents: 1%</div>`)[0];
+                popup_329437f664232091fbb914eec483f9b0.setContent(html_e58009bf183b110292c17c79f6d37b36);
             
+        
 
-            circle_ed4b7adff23a46cda3c3905745cc7f65.bindPopup(popup_d7c353b6637a4841bdab08596cfd31d0)
-            ;
+        circle_51115b7c1587e8251866787b560f8470.bindPopup(popup_329437f664232091fbb914eec483f9b0)
+        ;
 
-            
         
     
-
-            var circle_c419bac2c8ec4436af1878081f3e2bd5 = L.circle(
-                [41.69487944254784, -87.7131918580596],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 830,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_660b811408d04892bd28d40d17662672 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_be9b43e29af5d3e45551a65e23fdabb9 = L.circle(
+                [41.69487896536535, -87.71319249656432],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 830.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_6ed05c23daa4ba01d164f0ec0ac2c8c6 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_05f2e28057cc469490f9784581ada5ad = $(`<div id="html_05f2e28057cc469490f9784581ada5ad" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 83%</div>`)[0];
-                popup_660b811408d04892bd28d40d17662672.setContent(html_05f2e28057cc469490f9784581ada5ad);
+                var html_3a866e5c62d0e99c3c8ebfa6ee1470c3 = $(`<div id="html_3a866e5c62d0e99c3c8ebfa6ee1470c3" style="width: 100.0%; height: 100.0%;">Mount Greenwood<br>White residents: 83%</div>`)[0];
+                popup_6ed05c23daa4ba01d164f0ec0ac2c8c6.setContent(html_3a866e5c62d0e99c3c8ebfa6ee1470c3);
             
+        
 
-            circle_c419bac2c8ec4436af1878081f3e2bd5.bindPopup(popup_660b811408d04892bd28d40d17662672)
-            ;
+        circle_be9b43e29af5d3e45551a65e23fdabb9.bindPopup(popup_6ed05c23daa4ba01d164f0ec0ac2c8c6)
+        ;
 
-            
         
     
-
-            var circle_6ad96e0a4faf41f5ba30b73226895ac8 = L.circle(
-                [41.689729585922855, -87.66905398718522],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 300,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_f9508cbaf35f47f4b68a0f3823005368 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_fee9fcb2581e47813044d91cadcc6971 = L.circle(
+                [41.68972991368827, -87.66905440321534],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 300.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_1877f2b2e0c8b55451ded11e78456ab0 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_12ed9cf2a1db41d7adeebb61caf29274 = $(`<div id="html_12ed9cf2a1db41d7adeebb61caf29274" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 30%</div>`)[0];
-                popup_f9508cbaf35f47f4b68a0f3823005368.setContent(html_12ed9cf2a1db41d7adeebb61caf29274);
+                var html_ba37aa2e6409b02dc344c3cb2753c092 = $(`<div id="html_ba37aa2e6409b02dc344c3cb2753c092" style="width: 100.0%; height: 100.0%;">Morgan Park<br>White residents: 30%</div>`)[0];
+                popup_1877f2b2e0c8b55451ded11e78456ab0.setContent(html_ba37aa2e6409b02dc344c3cb2753c092);
             
+        
 
-            circle_6ad96e0a4faf41f5ba30b73226895ac8.bindPopup(popup_f9508cbaf35f47f4b68a0f3823005368)
-            ;
+        circle_fee9fcb2581e47813044d91cadcc6971.bindPopup(popup_1877f2b2e0c8b55451ded11e78456ab0)
+        ;
 
-            
         
     
-
-            var circle_7955cf2b8dcd468bb9392a361c3c6a3c = L.circle(
-                [41.975683923997096, -87.89370075775543],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 730,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_41fd500158644f4c80f4955c32f693f2 = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_d6619ef3ad4859cf1eb809c8533c4de6 = L.circle(
+                [41.97568408944104, -87.89369434695575],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 730.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_bcd749c2f634494eede90a656a04211d = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_90d221fd202e4641b823bdc1be77fe75 = $(`<div id="html_90d221fd202e4641b823bdc1be77fe75" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 73%</div>`)[0];
-                popup_41fd500158644f4c80f4955c32f693f2.setContent(html_90d221fd202e4641b823bdc1be77fe75);
+                var html_9a7c08e6abb3dfa814228311d4528b97 = $(`<div id="html_9a7c08e6abb3dfa814228311d4528b97" style="width: 100.0%; height: 100.0%;">Ohare<br>White residents: 73%</div>`)[0];
+                popup_bcd749c2f634494eede90a656a04211d.setContent(html_9a7c08e6abb3dfa814228311d4528b97);
             
+        
 
-            circle_7955cf2b8dcd468bb9392a361c3c6a3c.bindPopup(popup_41fd500158644f4c80f4955c32f693f2)
-            ;
+        circle_d6619ef3ad4859cf1eb809c8533c4de6.bindPopup(popup_bcd749c2f634494eede90a656a04211d)
+        ;
 
-            
         
     
-
-            var circle_b0911382adf04341a7cf4357e055089b = L.circle(
-                [41.98671222550283, -87.6634166067842],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 570,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_7f8a9050e78d41ccbb1e19fd2a0ffcbb = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_0aceff57f7c368bea225c2509fb5455e = L.circle(
+                [41.98671179904882, -87.66341640538714],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 570.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_d1c0d95bcedf8a60aa035944599de123 = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_3dbf7b0265c84cf695a293af46a56166 = $(`<div id="html_3dbf7b0265c84cf695a293af46a56166" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 57%</div>`)[0];
-                popup_7f8a9050e78d41ccbb1e19fd2a0ffcbb.setContent(html_3dbf7b0265c84cf695a293af46a56166);
+                var html_8ca56d0b2e30c94ddfc7b1ce45c97133 = $(`<div id="html_8ca56d0b2e30c94ddfc7b1ce45c97133" style="width: 100.0%; height: 100.0%;">Edgewater<br>White residents: 57%</div>`)[0];
+                popup_d1c0d95bcedf8a60aa035944599de123.setContent(html_8ca56d0b2e30c94ddfc7b1ce45c97133);
             
+        
 
-            circle_b0911382adf04341a7cf4357e055089b.bindPopup(popup_7f8a9050e78d41ccbb1e19fd2a0ffcbb)
-            ;
+        circle_0aceff57f7c368bea225c2509fb5455e.bindPopup(popup_d1c0d95bcedf8a60aa035944599de123)
+        ;
 
-            
         
     
-
-            var circle_6768fc33f7c14036a106fa34edceb1fd = L.circle(
-                [42.00761315249504, -87.81378102747257],
-                {
-  "bubblingMouseEvents": true,
-  "color": "dodgerblue",
-  "dashArray": null,
-  "dashOffset": null,
-  "fill": true,
-  "fillColor": "dodgerblue",
-  "fillOpacity": 0.2,
-  "fillRule": "evenodd",
-  "lineCap": "round",
-  "lineJoin": "round",
-  "opacity": 1,
-  "radius": 830,
-  "stroke": true,
-  "weight": 1
-}
-                )
-                .addTo(map_144a13fd0f034d53ae526b4d8c547709);
-            
     
-            var popup_e18b7be6a29241b6bf7604e6c86c01ba = L.popup({maxWidth: '100%'
-            
-            });
+            var circle_5fa8998ccfb1950b5ef9de86c1817ef7 = L.circle(
+                [42.00761259220925, -87.81378103428877],
+                {"bubblingMouseEvents": true, "color": "dodgerblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "dodgerblue", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 830.0, "stroke": true, "weight": 1}
+            ).addTo(map_c25d2e1bf2f8ef2aa74fd39e86dda683);
+        
+    
+        var popup_a1fcd36747c8660d16e5c6d0a18ee2be = L.popup({
+  "maxWidth": "100%",
+});
 
+        
             
-                var html_ad4f08a83d184d778e114fb57b51c3d3 = $(`<div id="html_ad4f08a83d184d778e114fb57b51c3d3" style="width: 100.0%; height: 100.0%;">Percentage of Whites: 83%</div>`)[0];
-                popup_e18b7be6a29241b6bf7604e6c86c01ba.setContent(html_ad4f08a83d184d778e114fb57b51c3d3);
+                var html_4102d14955cde268614c8a800823d5a3 = $(`<div id="html_4102d14955cde268614c8a800823d5a3" style="width: 100.0%; height: 100.0%;">Edison Park<br>White residents: 83%</div>`)[0];
+                popup_a1fcd36747c8660d16e5c6d0a18ee2be.setContent(html_4102d14955cde268614c8a800823d5a3);
             
+        
 
-            circle_6768fc33f7c14036a106fa34edceb1fd.bindPopup(popup_e18b7be6a29241b6bf7604e6c86c01ba)
-            ;
+        circle_5fa8998ccfb1950b5ef9de86c1817ef7.bindPopup(popup_a1fcd36747c8660d16e5c6d0a18ee2be)
+        ;
 
-            
         
+    
 </script>
+</html>
